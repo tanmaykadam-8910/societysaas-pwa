@@ -582,20 +582,55 @@
   </div>
 
 
-  <!-- ==================== PATROL PRINTABLE QR MODAL ==================== -->
-  <div id="patrol-qr-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 flex items-center justify-center p-4 no-print">
-    <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl p-5 text-center space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-bold text-slate-900">Checkpoint QR Poster</h2>
-        <button type="button" id="close-pqr-btn" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
+  <!-- ==================== PATROL PRINTABLE QR MODAL (BRANDED WITH APP LOGO) ==================== -->
+  <div id="patrol-qr-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-5 text-center space-y-3.5 border border-slate-200">
+      <div class="flex items-center justify-between no-print">
+        <div class="flex items-center gap-2">
+          <img src="./icon-192.png" alt="Logo" class="w-6 h-6 rounded-lg shadow-xs" />
+          <h2 class="text-sm font-bold text-slate-900">Branded Checkpoint QR Poster</h2>
+        </div>
+        <button type="button" id="close-pqr-btn" class="text-slate-400 hover:text-slate-700 font-bold text-xl leading-none">&times;</button>
       </div>
-      <div class="p-4 rounded-xl border-2 border-dashed border-slate-300 space-y-2 bg-slate-50">
-        <p id="pqr-title" class="text-sm font-extrabold text-slate-900">Checkpoint</p>
-        <p id="pqr-meta" class="text-[11px] text-slate-500">Night Round</p>
-        <img id="pqr-img" src="" alt="Checkpoint QR" class="w-44 h-44 mx-auto rounded-lg bg-white p-1.5 border border-slate-200" />
-        <p class="text-xs font-mono font-bold text-indigo-700 tracking-widest" id="pqr-code">CODE</p>
+
+      <!-- Branded Poster Card -->
+      <div id="pqr-poster-card" class="rounded-2xl overflow-hidden border-2 border-indigo-600 bg-white shadow-md">
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-900 to-indigo-700 text-white px-4 py-3 flex items-center justify-center gap-2.5">
+          <img src="./icon-192.png" alt="App Logo" class="w-8 h-8 rounded-xl bg-white p-0.5 shadow-sm shrink-0" />
+          <div class="text-left min-w-0">
+            <p id="pqr-soc-name" class="text-xs font-extrabold tracking-wide truncate uppercase">SocietySaaS Security</p>
+            <p class="text-[10px] text-indigo-200 font-semibold">NIGHT PATROL • GPS + QR VERIFIED</p>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-2.5 bg-gradient-to-b from-indigo-50/40 to-white">
+          <div>
+            <p id="pqr-title" class="text-base font-extrabold text-slate-900 leading-tight">Checkpoint</p>
+            <p id="pqr-meta" class="text-[11px] font-semibold text-slate-500 mt-0.5">Night Round</p>
+          </div>
+
+          <!-- QR Code with Centered App Logo Overlay -->
+          <div class="relative w-52 h-52 mx-auto rounded-2xl bg-white p-2.5 border-2 border-indigo-100 shadow-inner flex items-center justify-center">
+            <img id="pqr-img" src="" crossorigin="anonymous" alt="Checkpoint QR" class="w-full h-full object-contain rounded-lg" />
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-12 h-12 rounded-xl bg-white p-1 shadow-md border-2 border-indigo-600 flex items-center justify-center">
+                <img src="./icon-192.png" alt="SocietySaaS" class="w-full h-full rounded-lg object-cover" />
+              </div>
+            </div>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200">
+            <span class="text-[10px] font-bold text-slate-500 uppercase">Code:</span>
+            <span id="pqr-code" class="text-xs font-mono font-extrabold text-indigo-700 tracking-widest">CODE</span>
+          </div>
+          <p class="text-[10px] text-slate-400 font-medium">Scan with Guard App at Checkpoint (2m GPS Lock)</p>
+        </div>
       </div>
-      <button type="button" id="print-pqr-btn" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">🖨️ Print / Save QR</button>
+
+      <div class="grid grid-cols-2 gap-2.5 no-print">
+        <button type="button" id="download-pqr-btn" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">⬇️ Download PNG</button>
+        <button type="button" id="print-pqr-btn" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm">🖨️ Print Poster</button>
+      </div>
     </div>
   </div>
 
@@ -6693,15 +6728,126 @@
     document.getElementById("print-pqr-btn").addEventListener("click", () => {
       window.print();
     });
+    document.getElementById("download-pqr-btn")?.addEventListener("click", async () => {
+      try {
+        const socName = document.getElementById("pqr-soc-name")?.textContent || "SocietySaaS Security";
+        const title = document.getElementById("pqr-title")?.textContent || "Checkpoint";
+        const meta = document.getElementById("pqr-meta")?.textContent || "Night Round";
+        const code = document.getElementById("pqr-code")?.textContent || "CODE";
+        const qrImgEl = document.getElementById("pqr-img");
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 720;
+        canvas.height = 940;
+        const ctx = canvas.getContext("2d");
+
+        // White background + indigo border
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#4f46e5";
+        ctx.lineWidth = 14;
+        ctx.strokeRect(7, 7, canvas.width - 14, canvas.height - 14);
+
+        // Top gradient header
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, 140);
+        grad.addColorStop(0, "#0f172a");
+        grad.addColorStop(1, "#4338ca");
+        ctx.fillStyle = grad;
+        ctx.fillRect(14, 14, canvas.width - 28, 136);
+
+        // Load logo
+        const loadImg = (src) => new Promise((res, rej) => {
+          const im = new Image();
+          im.crossOrigin = "anonymous";
+          im.onload = () => res(im);
+          im.onerror = rej;
+          im.src = src;
+        });
+
+        let logoImg = null;
+        try { logoImg = await loadImg("./icon-192.png"); } catch (_) {}
+        if (logoImg) {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(46, 40, 84, 84);
+          ctx.drawImage(logoImg, 50, 44, 76, 76);
+        }
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 30px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(socName.toUpperCase().slice(0, 26), logoImg ? 150 : 48, 82);
+        ctx.fillStyle = "#c7d2fe";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText("NIGHT PATROL • GPS + QR VERIFIED", logoImg ? 150 : 48, 114);
+
+        // Checkpoint Title & Meta
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 38px sans-serif";
+        ctx.fillText(title, canvas.width / 2, 220);
+        ctx.fillStyle = "#64748b";
+        ctx.font = "600 22px sans-serif";
+        ctx.fillText(meta, canvas.width / 2, 258);
+
+        // QR Code Box
+        const qrSize = 440;
+        const qrX = (canvas.width - qrSize) / 2;
+        const qrY = 295;
+        ctx.strokeStyle = "#e0e7ff";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(qrX - 16, qrY - 16, qrSize + 32, qrSize + 32);
+
+        const qrImg = await loadImg(qrImgEl.src);
+        ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
+
+        // Center App Logo on QR
+        if (logoImg) {
+          const lSize = 96;
+          const lx = (canvas.width - lSize) / 2;
+          const ly = qrY + (qrSize - lSize) / 2;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(lx - 10, ly - 10, lSize + 20, lSize + 20);
+          ctx.strokeStyle = "#4f46e5";
+          ctx.lineWidth = 6;
+          ctx.strokeRect(lx - 10, ly - 10, lSize + 20, lSize + 20);
+          ctx.drawImage(logoImg, lx, ly, lSize, lSize);
+        }
+
+        // Code pill & footer
+        ctx.fillStyle = "#eef2ff";
+        ctx.fillRect(180, 775, 360, 62);
+        ctx.strokeStyle = "#c7d2fe";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(180, 775, 360, 62);
+        ctx.fillStyle = "#4338ca";
+        ctx.font = "bold 30px monospace";
+        ctx.fillText("CODE: " + code, canvas.width / 2, 816);
+
+        ctx.fillStyle = "#64748b";
+        ctx.font = "600 20px sans-serif";
+        ctx.fillText("Scan with Guard App at Checkpoint (2m GPS Lock)", canvas.width / 2, 886);
+
+        const a = document.createElement("a");
+        a.download = `QR-${title.replace(/[^a-zA-Z0-9_-]/g, "_")}-${code}.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        showToast("HD Branded QR Poster Downloaded ✓");
+      } catch (err) {
+        showToast("Use Print Poster button to save as PDF", "info");
+      }
+    });
+
     appContent.addEventListener("click", (e) => {
       const qrBtn = e.target.closest("[data-print-patrol-qr]");
       if (!qrBtn) return;
       const sch = (state.society?.patrolSchedules || []).find((x) => x.id === qrBtn.dataset.printPatrolQr);
       if (!sch) return;
+      const socEl = document.getElementById("pqr-soc-name");
+      if (socEl) socEl.textContent = state.society?.name || state.societyId || "SocietySaaS Security";
       document.getElementById("pqr-title").textContent = sch.checkpoint;
       document.getElementById("pqr-meta").textContent = `${sch.shift} • Due ${sch.time}`;
       document.getElementById("pqr-code").textContent = sch.secretCode;
-      document.getElementById("pqr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(sch.secretCode)}`;
+      document.getElementById("pqr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&ecc=H&margin=2&color=0f172a&bgcolor=ffffff&data=${encodeURIComponent(sch.secretCode)}`;
       document.getElementById("patrol-qr-modal").classList.remove("hidden");
     });
 

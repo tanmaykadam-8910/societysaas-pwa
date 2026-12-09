@@ -1,4 +1,4 @@
-const CACHE_NAME = "societysaas-pwa-v6";
+const CACHE_NAME = "societysaas-pwa-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
