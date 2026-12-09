@@ -599,7 +599,7 @@
           <img src="./icon-192.png" alt="App Logo" class="w-8 h-8 rounded-xl bg-white p-0.5 shadow-sm shrink-0" />
           <div class="text-left min-w-0">
             <p id="pqr-soc-name" class="text-xs font-extrabold tracking-wide truncate uppercase">SocietySaaS Security</p>
-            <p class="text-[10px] text-indigo-200 font-semibold">NIGHT PATROL • GPS + QR VERIFIED</p>
+            <p class="text-[10px] text-indigo-200 font-semibold">ID: <span id="pqr-soc-id" class="font-mono text-white font-bold">SOC-001</span> • NIGHT PATROL</p>
           </div>
         </div>
 
@@ -6731,6 +6731,7 @@
     document.getElementById("download-pqr-btn")?.addEventListener("click", async () => {
       try {
         const socName = document.getElementById("pqr-soc-name")?.textContent || "SocietySaaS Security";
+        const socId = document.getElementById("pqr-soc-id")?.textContent || state.societyId || "SOC-001";
         const title = document.getElementById("pqr-title")?.textContent || "Checkpoint";
         const meta = document.getElementById("pqr-meta")?.textContent || "Night Round";
         const code = document.getElementById("pqr-code")?.textContent || "CODE";
@@ -6778,7 +6779,7 @@
         ctx.fillText(socName.toUpperCase().slice(0, 26), logoImg ? 150 : 48, 82);
         ctx.fillStyle = "#c7d2fe";
         ctx.font = "bold 18px sans-serif";
-        ctx.fillText("NIGHT PATROL • GPS + QR VERIFIED", logoImg ? 150 : 48, 114);
+        ctx.fillText(`SOCIETY ID: ${socId}  •  NIGHT PATROL`, logoImg ? 150 : 48, 114);
 
         // Checkpoint Title & Meta
         ctx.textAlign = "center";
@@ -6844,6 +6845,8 @@
       if (!sch) return;
       const socEl = document.getElementById("pqr-soc-name");
       if (socEl) socEl.textContent = state.society?.name || state.societyId || "SocietySaaS Security";
+      const socIdEl = document.getElementById("pqr-soc-id");
+      if (socIdEl) socIdEl.textContent = state.societyId || "SOC-001";
       document.getElementById("pqr-title").textContent = sch.checkpoint;
       document.getElementById("pqr-meta").textContent = `${sch.shift} • Due ${sch.time}`;
       document.getElementById("pqr-code").textContent = sch.secretCode;
