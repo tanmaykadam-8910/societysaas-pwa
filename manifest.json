@@ -1,0 +1,32 @@
+{
+  "name": "SocietySaaS - Housing Society Manager",
+  "short_name": "SocietySaaS",
+  "description": "Mobile-first Housing Society Management PWA for Committee, Residents, and Security Guards.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Super Admin Portal",
+      "short_name": "Super Admin",
+      "url": "/super-admin.html"
+    }
+  ]
+}
