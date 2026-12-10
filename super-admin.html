@@ -274,7 +274,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input name="fedName" required placeholder="Township Name (e.g., Magarpatta Fed)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
             <div class="flex items-center justify-between gap-2">
-              <button type="button" data-add-dyn="fed-sids-list" data-ph="Society ID (e.g., SOC-1001)" data-upper="1" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">+ Add Society ID</button>
+              <button type="button" data-add-dyn="fed-sids-list" data-ph="Society ID (e.g., 0001)" data-upper="1" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">+ Add Society ID</button>
               <button type="submit" class="flex-1 py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Save Federation</button>
             </div>
           </div>
@@ -320,6 +320,11 @@
       </div>
 
       <form id="add-society-form" class="p-5 space-y-4 overflow-y-auto">
+        <div>
+          <label for="soc-id-preview" class="block text-xs font-semibold text-slate-700 mb-1">Society ID (Auto Sequential Number)</label>
+          <input id="soc-id-preview" type="text" required pattern="[0-9]{4,6}" placeholder="0001"
+            class="w-full px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50/70 text-indigo-900 font-mono font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
         <div>
           <label for="soc-name" class="block text-xs font-semibold text-slate-700 mb-1">Society Name *</label>
           <input id="soc-name" type="text" required placeholder="e.g., Gokuldham Co-op Housing Society"
@@ -1287,8 +1292,15 @@
     }
 
     function generateSocietyId() {
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      return `SOC-${rand}`;
+      let maxNum = 0;
+      (societies || []).forEach((s) => {
+        const raw = String(s.society_id || s.id || "").trim();
+        if (/^\d+$/.test(raw)) {
+          const n = parseInt(raw, 10);
+          if (n > maxNum) maxNum = n;
+        }
+      });
+      return String(maxNum + 1).padStart(4, "0");
     }
 
     function loadDemoSocieties() {
@@ -1721,6 +1733,8 @@
 
     openAddModalBtn.addEventListener("click", () => {
       addSocietyForm.reset();
+      const idPrev = document.getElementById("soc-id-preview");
+      if (idPrev) idPrev.value = generateSocietyId();
       socPerFlatInput.value = "0";
       socFeeInput.value = "0";
       socExpiryInput.value = addMonthsToDateStr(todayStr(), 1);
@@ -1731,7 +1745,8 @@
 
     addSocietyForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const societyId = generateSocietyId();
+      const rawPreviewId = (document.getElementById("soc-id-preview")?.value || "").trim();
+      const societyId = /^\d+$/.test(rawPreviewId) ? rawPreviewId.padStart(4, "0") : generateSocietyId();
       const totalFlats = Number(socFlatsInput.value);
       const perFlatRate = Number(socPerFlatInput.value);
       const secIdRaw = (document.getElementById("soc-secretary-id").value || "").trim();
@@ -1744,6 +1759,7 @@
         totalFlats,
         secretaryName: document.getElementById("soc-secretary").value.trim(),
         secretaryId,
+        secretaryPassword: secPass,
         phone: document.getElementById("soc-phone").value.trim(),
         shops: [],
         planName: "Per-Flat",
@@ -2384,7 +2400,7 @@
         activeFedSocietyId = null;
         renderAll();
         e.target.reset();
-        setDynList("fed-sids-list", [""], "Society ID (e.g., SOC-1001)", true);
+        setDynList("fed-sids-list", [""], "Society ID (e.g., 0001)", true);
         showToast(`Federation "${fedName}" created with ${societyIds.length} societies!`);
         return;
       }
@@ -2392,7 +2408,7 @@
       activeFederationId = fedId;
       activeFedSocietyId = null;
       e.target.reset();
-      setDynList("fed-sids-list", [""], "Society ID (e.g., SOC-1001)", true);
+      setDynList("fed-sids-list", [""], "Society ID (e.g., 0001)", true);
       showToast(`Federation "${fedName}" saved!`);
     });
 
@@ -2467,7 +2483,7 @@
       }
     });
 
-    setDynList("fed-sids-list", [""], "Society ID (e.g., SOC-1001)", true);
+    setDynList("fed-sids-list", [""], "Society ID (e.g., 0001)", true);
 
     // ==================== VIEW & MANAGE SOCIETY (SECRETARY-LEVEL CONTROL) ====================
     let svSocId = null;
@@ -2540,17 +2556,15 @@
       });
 
       if (svTab === "residents") {
-        const nextResId = getNextAutoId("RESIDENT", svData.flats, "residentId");
         body.innerHTML = `
           <form id="sv-add-flat-form" class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200 grid grid-cols-2 gap-2">
-            <p class="col-span-2 font-bold text-indigo-900">Add Resident (Auto ID: ${nextResId})</p>
-            <input name="residentId" required value="${escapeHtml(nextResId)}" class="px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono uppercase" />
-            <input name="flatNo" required placeholder="Flat No (e.g., A-101)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white uppercase" />
+            <p class="col-span-2 font-bold text-indigo-900">Add Flat / Resident (Flat ID = Flat No)</p>
+            <input name="flatNo" required placeholder="Flat No / Flat ID (e.g., A-101)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono uppercase" />
             <input name="residentName" required placeholder="Owner Name" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
             <input name="phone" required placeholder="Phone" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
             <input name="monthlyRate" type="number" min="0" required placeholder="Maint ₹" value="0" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-            <input name="password" type="text" required minlength="6" placeholder="Password (min 6)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-            <button type="submit" class="col-span-2 py-2 rounded-xl bg-indigo-600 text-white font-bold">+ Add Resident</button>
+            <input name="password" type="text" required minlength="6" placeholder="Flat Password (min 6)" class="col-span-2 px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+            <button type="submit" class="col-span-2 py-2 rounded-xl bg-indigo-600 text-white font-bold">+ Add Flat</button>
           </form>
           <div class="space-y-2">
             ${!svData.flats.length ? `<p class="text-slate-400 italic">No residents yet.</p>` : svData.flats.map((f) => `
@@ -2870,11 +2884,12 @@
       const form = e.target;
       const fd = new FormData(form);
       if (form.id === "sv-add-flat-form") {
-        const residentId = String(fd.get("residentId") || "").trim().toUpperCase();
+        const flatNoVal = String(fd.get("flatNo") || "").trim().toUpperCase();
+        const residentId = flatNoVal;
         const pass = String(fd.get("password") || "").trim();
         const payload = {
           residentId,
-          flatNo: String(fd.get("flatNo") || "").trim().toUpperCase(),
+          flatNo: flatNoVal,
           residentName: String(fd.get("residentName") || "").trim(),
           phone: String(fd.get("phone") || "").trim(),
           monthlyRate: Number(fd.get("monthlyRate")) || 0,
