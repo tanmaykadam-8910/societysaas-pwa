@@ -49,7 +49,7 @@
       </div>
 
       <form id="login-form" class="space-y-4">
-        <div class="flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+        <div class="hidden flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
           <button type="button" id="sa-mode-pw-btn" class="flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs">Password Login</button>
           <button type="button" id="sa-mode-otp-btn" class="flex-1 py-1.5 rounded-lg text-slate-600">Mobile OTP Login</button>
         </div>
@@ -62,8 +62,12 @@
           </div>
           <div>
             <label for="login-password" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Password</label>
-            <input id="login-password" type="password" placeholder="••••••••"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+            <div class="relative">
+              <input id="login-password" type="password" placeholder="••••••••"
+                class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+              <button type="button" id="toggle-sa-login-pw" title="Show/Hide Password"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-indigo-600 text-sm font-bold px-1.5 py-1">👁️</button>
+            </div>
           </div>
         </div>
 
@@ -1460,6 +1464,11 @@
     let saDemoOtp = null;
     let saLiveOtpConfirmation = null;
 
+    document.getElementById("toggle-sa-login-pw")?.addEventListener("click", () => {
+      const inp = document.getElementById("login-password");
+      if (!inp) return;
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
     const saModePwBtn = document.getElementById("sa-mode-pw-btn");
     const saModeOtpBtn = document.getElementById("sa-mode-otp-btn");
     const saPwWrap = document.getElementById("sa-pw-wrap");
@@ -2465,7 +2474,7 @@
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
                 <div>
                   <p class="font-bold text-slate-900"><span class="font-mono text-emerald-700">${escapeHtml(f.residentId || f.flatNo)}</span> • ${escapeHtml(f.flatNo)} — ${escapeHtml(f.residentName)}</p>
-                  <p class="text-[11px] text-slate-500">${escapeHtml(f.phone)} • ₹${f.monthlyRate || 0}/mo • Pass: <strong class="text-indigo-700 font-mono" data-pw-mask data-pw-val="${escapeHtml(f.memberPassword || "—")}">••••••</strong> <button type="button" data-pw-eye class="ml-0.5 text-slate-600 hover:text-indigo-700" title="Show/Hide Password">👁️</button></p>
+                  <p class="text-[11px] text-slate-500">${escapeHtml(f.phone)} • ₹${f.monthlyRate || 0}/mo • Pass: <strong class="text-indigo-700 font-mono" data-pw-mask data-pw-shown="1" data-pw-val="${escapeHtml(f.memberPassword || "—")}">${escapeHtml(f.memberPassword || "—")}</strong> <button type="button" data-pw-eye class="ml-0.5 text-slate-600 hover:text-indigo-700" title="Show/Hide Password">👁️</button></p>
                 </div>
                 <div class="flex gap-1.5 shrink-0 flex-wrap justify-end">
                   <button type="button" data-sa-send-role="flat" data-sa-send-id="${escapeHtml(f.id)}" class="px-2 py-1 rounded-lg bg-emerald-600 text-white font-semibold">📲 Send All Info</button>
@@ -2488,7 +2497,7 @@
           <div class="space-y-2">
             ${!svData.guards.length ? `<p class="text-slate-400 italic">No watchmen yet.</p>` : svData.guards.map((g) => `
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
-                <span><strong class="font-mono text-slate-900">${escapeHtml(g.guardId)}</strong> ${g.phone ? `• 📱 ${escapeHtml(g.phone)} ` : ""}• Pass: <strong class="text-indigo-700 font-mono" data-pw-mask data-pw-val="${escapeHtml(g.password || "—")}">••••••</strong> <button type="button" data-pw-eye class="ml-0.5 text-slate-600 hover:text-indigo-700" title="Show/Hide Password">👁️</button></span>
+                <span><strong class="font-mono text-slate-900">${escapeHtml(g.guardId)}</strong> ${g.phone ? `• 📱 ${escapeHtml(g.phone)} ` : ""}• Pass: <strong class="text-indigo-700 font-mono" data-pw-mask data-pw-shown="1" data-pw-val="${escapeHtml(g.password || "—")}">${escapeHtml(g.password || "—")}</strong> <button type="button" data-pw-eye class="ml-0.5 text-slate-600 hover:text-indigo-700" title="Show/Hide Password">👁️</button></span>
                 <div class="flex gap-1.5 shrink-0 flex-wrap justify-end">
                   <button type="button" data-sa-send-role="guard" data-sa-send-id="${escapeHtml(g.id)}" class="px-2 py-1 rounded-lg bg-emerald-600 text-white font-semibold">📲 Send All Info</button>
                   <button type="button" data-sv-edit-pass="guards" data-sv-id="${escapeHtml(g.id)}" class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-semibold">🔑 Pass</button>
@@ -2509,7 +2518,7 @@
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
                 <div>
                   <p class="font-bold text-slate-900">${escapeHtml(sh.shopName)} <span class="font-mono text-indigo-700">(${escapeHtml(sh.shopId)})</span></p>
-                  <p class="text-[11px] text-slate-500">${escapeHtml(sh.category || "General Store / Kirana")} • ${escapeHtml(sh.phone || "—")} • Pass: <strong class="text-indigo-700 font-mono" data-pw-mask data-pw-val="${escapeHtml(sh.password || "—")}">••••••</strong> <button type="button" data-pw-eye class="ml-0.5 text-slate-600 hover:text-indigo-700" title="Show/Hide Password">👁️</button></p>
+                  <p class="text-[11px] text-slate-500">${escapeHtml(sh.category || "General Store / Kirana")} • ${escapeHtml(sh.phone || "—")} • Pass: <strong class="text-indigo-700 font-mono" data-pw-mask data-pw-shown="1" data-pw-val="${escapeHtml(sh.password || "—")}">${escapeHtml(sh.password || "—")}</strong> <button type="button" data-pw-eye class="ml-0.5 text-slate-600 hover:text-indigo-700" title="Show/Hide Password">👁️</button></p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
                   <button type="button" data-sa-send-role="shop" data-sa-send-id="${escapeHtml(sh.shopId)}" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">📲 Send All Info</button>
