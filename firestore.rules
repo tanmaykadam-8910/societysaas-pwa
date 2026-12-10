@@ -24,6 +24,12 @@ service cloud.firestore {
       allow write: if isSuperAdmin();
     }
 
+    // Super Admin Config (OTP / Support Contact Number)
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isSuperAdmin();
+    }
+
     // Super Admin Registry
     match /super_admins/{adminId} {
       allow read, write: if isSuperAdmin();
@@ -54,14 +60,17 @@ service cloud.firestore {
       // (only Super Admin or Phone-OTP verified resident can update memberPassword)
       match /flats/{flatId} {
         allow read: if isSuperAdmin() || isSocietyUser(societyId);
-        allow create: if isSuperAdmin() || isSocietyUser(societyId);
+        allow create, delete: if isSuperAdmin();
         allow update: if isSuperAdmin() || (
-          isSocietyUser(societyId) && (
-            !request.resource.data.diff(resource.data).affectedKeys().hasAny(['memberPassword']) ||
-            request.auth.token.phone_number != null
-          )
+          isSocietyUser(societyId) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'isRented',
+            'rentedId',
+            'tenantName',
+            'tenantPhone',
+            'memberPassword'
+          ])
         );
-        allow delete: if isSuperAdmin() || isSocietyUser(societyId);
       }
 
       // Tenants: Same password protection
@@ -80,20 +89,18 @@ service cloud.firestore {
       // Guards: Same password protection
       match /guards/{guardId} {
         allow read: if isSuperAdmin() || isSocietyUser(societyId);
-        allow create: if isSuperAdmin() || isSocietyUser(societyId);
-        allow update: if isSuperAdmin() || (
-          isSocietyUser(societyId) && (
-            !request.resource.data.diff(resource.data).affectedKeys().hasAny(['password']) ||
-            request.auth.token.phone_number != null
-          )
-        );
-        allow delete: if isSuperAdmin() || isSocietyUser(societyId);
+        allow create, update, delete: if isSuperAdmin();
       }
 
       // Notices, Bills, Complaints, Patrol Logs, Visitors, etc.
       match /{subcollection}/{docId} {
         allow read, write: if isSuperAdmin() || isSocietyUser(societyId);
       }
+    }
+
+    // Super Admin Global Override across all collections
+    match /{document=**} {
+      allow read, write: if isSuperAdmin();
     }
   }
 }

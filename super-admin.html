@@ -889,6 +889,80 @@
     </div>
   </div>
 
+  <!-- ==================== SUPER ADMIN EDIT MEMBER / FLAT MODAL ==================== -->
+  <div id="sa-edit-flat-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-5 space-y-3 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">✏️ Edit Member / Flat (Super Admin Only)</h3>
+          <p class="text-[11px] text-slate-500">Update Flat No, Owner Name, Mobile, Rate &amp; Password</p>
+        </div>
+        <button type="button" id="close-sa-edit-flat-btn" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
+      </div>
+      <form id="sa-edit-flat-form" class="space-y-2.5">
+        <input id="sa-eflat-soc-id" type="hidden" />
+        <input id="sa-eflat-id" type="hidden" />
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Flat No / ID *</label>
+            <input id="sa-eflat-no" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono uppercase" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Owner Name *</label>
+            <input id="sa-eflat-name" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Mobile *</label>
+            <input id="sa-eflat-phone" type="tel" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Monthly Maint (₹) *</label>
+            <input id="sa-eflat-rate" type="number" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Flat Login Password (min 6 chars)</label>
+          <input id="sa-eflat-pass" type="text" minlength="6" placeholder="Enter password" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Save Member Changes ✓</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SUPER ADMIN EDIT WATCHMAN / GUARD MODAL ==================== -->
+  <div id="sa-edit-guard-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-5 space-y-3 text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">✏️ Edit Watchman / Guard (Super Admin Only)</h3>
+          <p class="text-[11px] text-slate-500">Update Watchman ID, Mobile &amp; Password</p>
+        </div>
+        <button type="button" id="close-sa-edit-guard-btn" class="text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
+      </div>
+      <form id="sa-edit-guard-form" class="space-y-2.5">
+        <input id="sa-eguard-soc-id" type="hidden" />
+        <input id="sa-eguard-id" type="hidden" />
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Watchman ID *</label>
+            <input id="sa-eguard-gid" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono uppercase" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Mobile (10-digit)</label>
+            <input id="sa-eguard-phone" type="tel" maxlength="10" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Watchman Password (min 6 chars) *</label>
+          <input id="sa-eguard-pass" type="text" required minlength="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">Save Watchman Changes ✓</button>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== SUPER ADMIN EDIT SHOP PRODUCT MODAL ==================== -->
   <div id="sa-edit-prod-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-5 space-y-3 text-xs">
@@ -996,11 +1070,23 @@
           <button type="button" id="close-sv-btn" class="p-1.5 rounded-lg text-slate-300 hover:text-white">&times;</button>
         </div>
       </div>
-      <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex gap-1.5 text-xs font-semibold overflow-x-auto">
-        <button type="button" data-sv-tab="residents" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-indigo-600 text-white whitespace-nowrap">Residents</button>
-        <button type="button" data-sv-tab="guards" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">Watchmen</button>
-        <button type="button" data-sv-tab="shops" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">Shops</button>
-        <button type="button" data-sv-tab="notices" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">Notices</button>
+      <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 space-y-2">
+        <div class="flex gap-1.5 text-xs font-semibold overflow-x-auto pb-0.5">
+          <button type="button" data-sv-tab="overview" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-indigo-600 text-white whitespace-nowrap">📊 All Info (Overview)</button>
+          <button type="button" data-sv-tab="residents" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">🏠 Residents</button>
+          <button type="button" data-sv-tab="tenants" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">🔑 Rented</button>
+          <button type="button" data-sv-tab="guards" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">🛡️ Watchmen</button>
+          <button type="button" data-sv-tab="shops" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">🏪 Shops &amp; Orders</button>
+          <button type="button" data-sv-tab="finance" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">💰 Bills &amp; Ledger</button>
+          <button type="button" data-sv-tab="security" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">🎥 Gate, Patrol &amp; SOS</button>
+          <button type="button" data-sv-tab="notices" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">📢 Complaints &amp; Notices</button>
+          <button type="button" data-sv-tab="alldata" class="sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap">🗂️ All Modules</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="sv-global-search" type="search" placeholder="Search Flat No (A-101), Name, Mobile, Vehicle, Order, OTP..."
+            class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button type="button" id="sv-refresh-btn" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0">🔄 Refresh</button>
+        </div>
       </div>
       <div id="sv-body" class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs flex-1"></div>
     </div>
@@ -2487,8 +2573,18 @@
 
     // ==================== VIEW & MANAGE SOCIETY (SECRETARY-LEVEL CONTROL) ====================
     let svSocId = null;
-    let svTab = "residents";
-    let svData = { flats: [], guards: [], notices: [], shopProducts: [] };
+    let svTab = "overview";
+    let svSearch = "";
+    const SV_ALL_COLS = [
+      "flats", "guards", "notices", "shopProducts", "shopOrders", "bills", "ledger",
+      "complaints", "visitors", "parcels", "tenants", "vehicles", "vehicleLogs",
+      "workerLogs", "maidAttendance", "sosAlerts", "safetyLogs", "festivalIncome",
+      "festivalExpenses", "meetings", "polls", "amenities", "staff", "parking",
+      "assetLogs", "classifieds", "documents", "gallery", "evMeters", "elections",
+      "permits", "qrPasses", "carpool", "lostFound", "bloodCare", "sharing",
+      "dailyVendors", "smartInfra", "govCompliance", "communityExtras", "events", "credentials"
+    ];
+    let svData = Object.fromEntries(SV_ALL_COLS.map((c) => [c, []]));
 
     function getNextAutoId(prefix, list, key) {
       const used = new Set();
@@ -2503,32 +2599,33 @@
       return `${prefix}-${n}`;
     }
 
+    function svMatch(obj) {
+      const q = (svSearch || "").trim().toLowerCase();
+      if (!q) return true;
+      try {
+        return JSON.stringify(obj || {}).toLowerCase().includes(q);
+      } catch (_) {
+        return true;
+      }
+    }
+
     async function loadSvSubData(socId) {
       if (demoMode) {
         try {
           const raw = localStorage.getItem("societysaas_userapp_demo_v1");
           const store = raw ? JSON.parse(raw) : {};
-          svData.flats = store.flats || [];
-          svData.guards = store.guards || [];
-          svData.notices = store.notices || [];
-          svData.shopProducts = store.shopProducts || [];
+          SV_ALL_COLS.forEach((col) => { svData[col] = store[col] || []; });
         } catch (_) {
-          svData = { flats: [], guards: [], notices: [] };
+          svData = Object.fromEntries(SV_ALL_COLS.map((c) => [c, []]));
         }
         return;
       }
-      const [flSnap, grSnap, ntSnap, spSnap, blSnap] = await Promise.all([
-        getDocs(collection(db, "societies", socId, "flats")),
-        getDocs(collection(db, "societies", socId, "guards")),
-        getDocs(collection(db, "societies", socId, "notices")),
-        getDocs(collection(db, "societies", socId, "shopProducts")),
-        getDocs(collection(db, "societies", socId, "bills")).catch(() => ({ docs: [] }))
-      ]);
-      svData.flats = flSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      svData.guards = grSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      svData.notices = ntSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      svData.shopProducts = spSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      svData.bills = (blSnap.docs || []).map((d) => ({ id: d.id, ...d.data() }));
+      const snaps = await Promise.all(
+        SV_ALL_COLS.map((col) => getDocs(collection(db, "societies", socId, col)).catch(() => ({ docs: [] })))
+      );
+      SV_ALL_COLS.forEach((col, i) => {
+        svData[col] = (snaps[i]?.docs || []).map((d) => ({ id: d.id, ...d.data() }));
+      });
     }
 
     function saveSvDemoStore() {
@@ -2536,10 +2633,7 @@
       try {
         const raw = localStorage.getItem("societysaas_userapp_demo_v1");
         const store = raw ? JSON.parse(raw) : {};
-        store.flats = svData.flats;
-        store.guards = svData.guards;
-        store.notices = svData.notices;
-        store.shopProducts = svData.shopProducts;
+        SV_ALL_COLS.forEach((col) => { store[col] = svData[col] || []; });
         if (!store.society) store.society = societies.find((x) => x.id === svSocId) || { society_id: svSocId, name: svSocId };
         localStorage.setItem("societysaas_userapp_demo_v1", JSON.stringify(store));
       } catch (_) {}
@@ -2555,7 +2649,98 @@
           : "sv-tab-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 whitespace-nowrap";
       });
 
-      if (svTab === "residents") {
+      if (svTab === "overview") {
+        const paidBills = (svData.bills || []).filter((b) => b.status === "Paid");
+        const unpaidBills = (svData.bills || []).filter((b) => b.status !== "Paid");
+        const paidSum = paidBills.reduce((s, b) => s + (Number(b.amount) || 0), 0);
+        const unpaidSum = unpaidBills.reduce((s, b) => s + (Number(b.amount) || 0), 0);
+        const incSum = (svData.ledger || []).filter((x) => x.type === "Income").reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const expSum = (svData.ledger || []).filter((x) => x.type === "Expense").reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const festInc = (svData.festivalIncome || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const festExp = (svData.festivalExpenses || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+        const shopSales = (svData.shopOrders || []).filter((o) => ["Delivered", "Picked Up"].includes(o.status)).reduce((s, o) => s + (Number(o.totalAmount) || 0), 0);
+        const openComplaints = (svData.complaints || []).filter((c) => c.status !== "Resolved").length;
+        const activeSos = (svData.sosAlerts || []).filter((a) => a.status === "Active").length;
+
+        body.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-slate-900 text-white space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <p class="text-[10px] uppercase tracking-widest text-indigo-300 font-bold">Complete Live Society Snapshot (Super Admin)</p>
+                <p class="text-sm font-extrabold">${escapeHtml(soc.name)} • ID: <span class="font-mono text-emerald-300">${escapeHtml(soc.society_id || soc.id)}</span></p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${soc.status === "Active" ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30" : "bg-rose-500/20 text-rose-300"}">${escapeHtml(soc.status || "Active")} • Exp: ${escapeHtml(soc.expiryDate || "—")}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] bg-white/10 p-2.5 rounded-xl">
+              <div><span class="text-slate-300">Secretary:</span> <strong>${escapeHtml(soc.secretaryName || "—")}</strong> (<span class="font-mono text-amber-300">${escapeHtml(soc.secretaryId || "SECRETARY-1")}</span>)</div>
+              <div><span class="text-slate-300">Secretary Pass:</span> <strong class="font-mono text-emerald-300">${escapeHtml(soc.secretaryPassword || "—")}</strong></div>
+              <div><span class="text-slate-300">Secretary Phone:</span> <strong>${escapeHtml(soc.phone || "—")}</strong></div>
+              <div><span class="text-slate-300">Dealer / Support Contact:</span> <strong>${escapeHtml(soc.contactNumber || soc.phone || "—")}</strong></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+              <span class="text-[10px] font-bold uppercase text-indigo-700">Members / Flats</span>
+              <p class="text-lg font-extrabold text-slate-900">${svData.flats.length} <span class="text-[11px] font-normal text-slate-500">/ ${soc.totalFlats || svData.flats.length}</span></p>
+              <p class="text-[11px] text-amber-700 font-semibold">🏠 Rented: ${svData.tenants.length}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-[10px] font-bold uppercase text-emerald-700">Bills Collected</span>
+              <p class="text-lg font-extrabold text-emerald-700">${formatINR(paidSum)}</p>
+              <p class="text-[11px] text-rose-600 font-semibold">Pending: ${formatINR(unpaidSum)} (${unpaidBills.length})</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[10px] font-bold uppercase text-slate-600">Society Ledger</span>
+              <p class="text-lg font-extrabold text-slate-900">${formatINR(incSum - expSum)}</p>
+              <p class="text-[11px] text-slate-500">+${formatINR(incSum)} / -${formatINR(expSum)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="text-[10px] font-bold uppercase text-amber-800">Shops &amp; Festival</span>
+              <p class="text-lg font-extrabold text-amber-900">${(soc.shops || []).length} Shops</p>
+              <p class="text-[11px] text-slate-600">Orders: ${svData.shopOrders.length} (${formatINR(shopSales)}) • Fest: ${formatINR(festInc - festExp)}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex justify-between"><span>🛡️ Watchmen</span><strong>${svData.guards.length}</strong></div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex justify-between"><span>🚶 Gate Visitors</span><strong>${svData.visitors.length}</strong></div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex justify-between"><span>📦 Gate Parcels</span><strong>${svData.parcels.length}</strong></div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex justify-between"><span>🔦 Safety / Patrol</span><strong>${svData.safetyLogs.length}</strong></div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex justify-between"><span>🚗 Vehicles / Logs</span><strong>${svData.vehicles.length} / ${svData.vehicleLogs.length}</strong></div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex justify-between"><span>🧹 Staff / Maids</span><strong>${svData.workerLogs.length} / ${svData.maidAttendance.length}</strong></div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex justify-between"><span>🛠️ Open Issues</span><strong class="${openComplaints ? "text-rose-600" : "text-emerald-600"}">${openComplaints} / ${svData.complaints.length}</strong></div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex justify-between"><span>🚨 SOS Alerts</span><strong class="${activeSos ? "text-rose-600" : "text-slate-700"}">${activeSos} / ${svData.sosAlerts.length}</strong></div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+            <p class="font-bold text-indigo-950">All Live Collections Count in App</p>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              ${SV_ALL_COLS.filter((c) => (svData[c] || []).length > 0).map((c) => `
+                <span class="px-2 py-0.5 rounded-lg bg-white border border-indigo-200 font-semibold text-indigo-900">${escapeHtml(c)}: <strong>${svData[c].length}</strong></span>
+              `).join("") || `<span class="text-slate-500">No sub-records created in app yet.</span>`}
+            </div>
+          </div>
+        `;
+      } else if (svTab === "tenants") {
+        const list = (svData.tenants || []).filter(svMatch);
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+            <strong>🏠 Rented / Tenant Logins (${list.length}):</strong> Flat Owners ni tayar kelele sarv Rented logins, tyancha Flat No, Mobile aani Password ithe disat aahet.
+          </div>
+          <div class="space-y-2">
+            ${!list.length ? `<p class="text-slate-400 italic">No rented tenants added yet.</p>` : list.map((t) => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-slate-900"><span class="font-mono text-amber-700">${escapeHtml(t.rentedId || "RENTED")}</span> • Flat <strong>${escapeHtml(t.flatNo || "—")}</strong> — ${escapeHtml(t.tenantName || "—")}</p>
+                  <p class="text-[11px] text-slate-600">📱 ${escapeHtml(t.phone || "—")} • Pass: <strong class="font-mono text-indigo-700">${escapeHtml(t.password || "—")}</strong> • NOC: <strong>${escapeHtml(t.nocStatus || "Pending")}</strong></p>
+                </div>
+                <button type="button" data-sv-del="tenants" data-sv-id="${escapeHtml(t.id)}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-semibold shrink-0">Remove</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (svTab === "residents") {
         body.innerHTML = `
           <form id="sv-add-flat-form" class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200 grid grid-cols-2 gap-2">
             <p class="col-span-2 font-bold text-indigo-900">Add Flat / Resident (Flat ID = Flat No)</p>
@@ -2575,7 +2760,7 @@
                 </div>
                 <div class="flex gap-1.5 shrink-0 flex-wrap justify-end">
                   <button type="button" data-sa-send-role="flat" data-sa-send-id="${escapeHtml(f.id)}" class="px-2 py-1 rounded-lg bg-emerald-600 text-white font-semibold">📲 Send All Info</button>
-                  <button type="button" data-sv-edit-pass="flats" data-sv-id="${escapeHtml(f.id)}" class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-semibold">🔑 Pass</button>
+                  <button type="button" data-sv-edit-flat="${escapeHtml(f.id)}" class="px-2 py-1 rounded-lg bg-indigo-600 text-white font-semibold">✏️ Edit</button>
                   <button type="button" data-sv-del="flats" data-sv-id="${escapeHtml(f.id)}" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-semibold">Remove</button>
                 </div>
               </div>
@@ -2585,11 +2770,12 @@
       } else if (svTab === "guards") {
         const nextWatchId = getNextAutoId("WATCHMAN", svData.guards, "guardId");
         body.innerHTML = `
-          <form id="sv-add-guard-form" class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 grid grid-cols-2 gap-2">
-            <p class="col-span-2 font-bold text-slate-900">Add Watchman (Auto ID: ${nextWatchId})</p>
+          <form id="sv-add-guard-form" class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <p class="sm:col-span-3 font-bold text-slate-900">Add Watchman (Auto ID: ${nextWatchId})</p>
             <input name="guardId" required value="${escapeHtml(nextWatchId)}" class="px-3 py-2 rounded-lg border border-slate-300 bg-white font-mono uppercase" />
+            <input name="phone" type="tel" maxlength="10" placeholder="Mobile (10-digit)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
             <input name="password" type="text" required minlength="6" placeholder="Password (min 6)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-            <button type="submit" class="col-span-2 py-2 rounded-xl bg-slate-900 text-white font-bold">+ Add Watchman</button>
+            <button type="submit" class="sm:col-span-3 py-2 rounded-xl bg-slate-900 text-white font-bold">+ Add Watchman</button>
           </form>
           <div class="space-y-2">
             ${!svData.guards.length ? `<p class="text-slate-400 italic">No watchmen yet.</p>` : svData.guards.map((g) => `
@@ -2597,7 +2783,7 @@
                 <span><strong class="font-mono text-slate-900">${escapeHtml(g.guardId)}</strong> ${g.phone ? `• 📱 ${escapeHtml(g.phone)} ` : ""}• Pass: <strong class="text-indigo-700 font-mono" data-pw-mask data-pw-shown="1" data-pw-val="${escapeHtml(g.password || "—")}">${escapeHtml(g.password || "—")}</strong> <button type="button" data-pw-eye class="ml-0.5 text-slate-600 hover:text-indigo-700" title="Show/Hide Password">👁️</button></span>
                 <div class="flex gap-1.5 shrink-0 flex-wrap justify-end">
                   <button type="button" data-sa-send-role="guard" data-sa-send-id="${escapeHtml(g.id)}" class="px-2 py-1 rounded-lg bg-emerald-600 text-white font-semibold">📲 Send All Info</button>
-                  <button type="button" data-sv-edit-pass="guards" data-sv-id="${escapeHtml(g.id)}" class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-700 font-semibold">🔑 Pass</button>
+                  <button type="button" data-sv-edit-guard="${escapeHtml(g.id)}" class="px-2 py-1 rounded-lg bg-indigo-600 text-white font-semibold">✏️ Edit</button>
                   <button type="button" data-sv-del="guards" data-sv-id="${escapeHtml(g.id)}" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-semibold">Remove</button>
                 </div>
               </div>
@@ -2640,27 +2826,210 @@
               </div>
             `).join("")}
           </div>
+          <div class="pt-3 border-t border-slate-200 space-y-2">
+            <p class="font-bold text-slate-900">📦 All Shop Orders &amp; Delivery OTPs (${(svData.shopOrders || []).length})</p>
+            ${!(svData.shopOrders || []).length ? `<p class="text-slate-400 italic">No shop orders placed yet.</p>` : (svData.shopOrders || []).filter(svMatch).map((o) => `
+              <div class="p-2.5 rounded-xl bg-amber-50/60 border border-amber-200 flex items-center justify-between gap-2 text-xs">
+                <div>
+                  <p class="font-bold text-slate-900">${escapeHtml(o.orderCode || "")} • ${escapeHtml(o.shopName || o.shopId)} → Flat <strong>${escapeHtml(o.flatNo)}</strong></p>
+                  <p class="text-[11px] text-slate-600">${(o.items || []).map((it) => `${escapeHtml(it.name)}×${it.qty}`).join(", ")} • <strong>${formatINR(o.totalAmount)}</strong> • OTP: <strong class="font-mono text-indigo-700">${escapeHtml(o.otp || "—")}</strong></p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white border border-amber-300 shrink-0">${escapeHtml(o.status)}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (svTab === "finance") {
+        const bills = (svData.bills || []).filter(svMatch);
+        const ledger = (svData.ledger || []).filter(svMatch);
+        const festInc = (svData.festivalIncome || []).filter(svMatch);
+        const festExp = (svData.festivalExpenses || []).filter(svMatch);
+        body.innerHTML = `
+          <div class="space-y-2">
+            <h3 class="font-bold text-slate-900">🧾 All Maintenance Bills (${bills.length})</h3>
+            ${!bills.length ? `<p class="text-slate-400 italic">No maintenance bills generated yet.</p>` : bills.map((b) => `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-slate-900">${escapeHtml(b.flatNo)} (${escapeHtml(b.residentName || "")}) • ${escapeHtml(b.month)}</p>
+                  <p class="text-[11px] text-slate-500">Due: ${escapeHtml(b.dueDate || "—")} ${b.paidDate ? `• Paid: ${escapeHtml(b.paidDate)}` : ""} ${b.paymentId || b.proofUtr ? `• Ref: ${escapeHtml(b.paymentId || b.proofUtr)}` : ""}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-extrabold text-slate-900">${formatINR(b.amount)}</p>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${b.status === "Paid" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"}">${escapeHtml(b.status)}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 space-y-2">
+            <h3 class="font-bold text-slate-900">📒 Society Income &amp; Expense Ledger (${ledger.length})</h3>
+            ${!ledger.length ? `<p class="text-slate-400 italic">No ledger entries yet.</p>` : ledger.map((l) => `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-slate-900">${escapeHtml(l.category)} — ${escapeHtml(l.description)}</p>
+                  <p class="text-[11px] text-slate-500">${escapeHtml(l.date || "")}</p>
+                </div>
+                <strong class="${l.type === "Income" ? "text-emerald-700" : "text-rose-700"}">${l.type === "Income" ? "+" : "-"}${formatINR(l.amount)}</strong>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 space-y-2">
+            <h3 class="font-bold text-amber-900">🪔 Festival Fund Account (Income: ${festInc.length} | Expense: ${festExp.length})</h3>
+            ${festInc.map((x) => `
+              <div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-200 flex justify-between">
+                <span>+${escapeHtml(x.flatNo)} (${escapeHtml(x.memberName)}) • ${escapeHtml(x.mode)} • ${escapeHtml(x.date)}</span>
+                <strong class="text-emerald-700">+${formatINR(x.amount)}</strong>
+              </div>
+            `).join("")}
+            ${festExp.map((x) => `
+              <div class="p-2 rounded-xl bg-rose-50/70 border border-rose-200 flex justify-between">
+                <span>-[${escapeHtml(x.category)}] ${escapeHtml(x.description)} • ${escapeHtml(x.date)}</span>
+                <strong class="text-rose-700">-${formatINR(x.amount)}</strong>
+              </div>
+            `).join("")}
+            ${!festInc.length && !festExp.length ? `<p class="text-slate-400 italic">No festival transactions yet.</p>` : ""}
+          </div>
+        `;
+      } else if (svTab === "security") {
+        const visitors = (svData.visitors || []).filter(svMatch);
+        const parcels = (svData.parcels || []).filter(svMatch);
+        const safety = (svData.safetyLogs || []).filter(svMatch);
+        const vehLogs = (svData.vehicleLogs || []).filter(svMatch);
+        const workers = (svData.workerLogs || []).filter(svMatch);
+        const sos = (svData.sosAlerts || []).filter(svMatch);
+        body.innerHTML = `
+          ${sos.length ? `
+            <div class="space-y-1.5">
+              <h3 class="font-bold text-rose-700">🚨 SOS Emergency Alerts (${sos.length})</h3>
+              ${sos.map((a) => `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex justify-between"><span><strong>${escapeHtml(a.type)}</strong> — Flat ${escapeHtml(a.flatNo)} (${escapeHtml(a.date)} ${escapeHtml(a.time)})</span><strong class="text-rose-700">${escapeHtml(a.status)}</strong></div>`).join("")}
+            </div>` : ""}
+
+          <div class="space-y-1.5">
+            <h3 class="font-bold text-slate-900">🔦 Night Patrol QR &amp; Safety Logs (${safety.length})</h3>
+            ${!safety.length ? `<p class="text-slate-400 italic">No patrol / safety logs yet.</p>` : safety.map((s) => `
+              <div class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-200 flex justify-between gap-2">
+                <span><strong>[${escapeHtml(s.kind)}]</strong> ${escapeHtml(s.checkpoint || s.detail || "")} ${s.guardId ? `• Guard: <strong>${escapeHtml(s.guardId)}</strong>` : ""}</span>
+                <span class="text-[11px] font-semibold text-emerald-800 shrink-0">${escapeHtml(s.date || "")} ${escapeHtml(s.time || "")}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900">🚶 Gate Visitors (${visitors.length})</h3>
+            ${!visitors.length ? `<p class="text-slate-400 italic">No visitors logged yet.</p>` : visitors.map((v) => `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between gap-2">
+                <span><strong>${escapeHtml(v.visitorName)}</strong> → Flat <strong>${escapeHtml(v.flatNo)}</strong> (${escapeHtml(v.purpose)} • ${escapeHtml(v.phone || "")})</span>
+                <span class="font-semibold text-indigo-700 shrink-0">${escapeHtml(v.status)} (${escapeHtml(v.entryTime || "")})</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900">📦 Parcels &amp; Courier Desk (${parcels.length})</h3>
+            ${!parcels.length ? `<p class="text-slate-400 italic">No parcels logged yet.</p>` : parcels.map((p) => `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between gap-2">
+                <span><strong>${escapeHtml(p.parcelCode || "")}</strong> • Flat <strong>${escapeHtml(p.flatNo)}</strong> • ${escapeHtml(p.courier)} • OTP: <strong class="font-mono text-indigo-700">${escapeHtml(p.pickupOtp || "—")}</strong></span>
+                <span class="font-semibold shrink-0">${escapeHtml(p.status)}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900">🚗 ANPR Vehicle Movement (${vehLogs.length}) &amp; 🧹 Biometric Staff (${workers.length})</h3>
+            ${vehLogs.map((vl) => `<div class="p-2 rounded-lg bg-slate-50 border border-slate-200 flex justify-between"><span>🚗 <strong>${escapeHtml(vl.plateNo)}</strong> (${escapeHtml(vl.flatNo)}) • ${escapeHtml(vl.gate || "")}</span><span>In: ${escapeHtml(vl.entryTime)} ${vl.exitTime ? `• Out: ${escapeHtml(vl.exitTime)}` : ""}</span></div>`).join("")}
+            ${workers.map((w) => `<div class="p-2 rounded-lg bg-slate-50 border border-slate-200 flex justify-between"><span>🧹 <strong>${escapeHtml(w.name)}</strong> (${escapeHtml(w.role)} • ${escapeHtml(w.flatNo || "")})</span><span>In: ${escapeHtml(w.time)} ${w.outTime ? `• Out: ${escapeHtml(w.outTime)}` : ""}</span></div>`).join("")}
+          </div>
         `;
       } else if (svTab === "notices") {
+        const complaints = (svData.complaints || []).filter(svMatch);
+        const notices = (svData.notices || []).filter(svMatch);
         body.innerHTML = `
-          <form id="sv-add-notice-form" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+          <div class="space-y-2">
+            <h3 class="font-bold text-slate-900">🛠️ Resident Complaints &amp; Shop Reports (${complaints.length})</h3>
+            ${!complaints.length ? `<p class="text-slate-400 italic">No complaints or shop reports yet.</p>` : complaints.map((c) => `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                <div class="flex justify-between">
+                  <span class="font-bold text-indigo-700">${escapeHtml(c.flatNo)} • ${escapeHtml(c.category || "General")}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.status === "Resolved" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-800"}">${escapeHtml(c.status)}</span>
+                </div>
+                <p class="font-bold text-slate-900">${escapeHtml(c.title)}</p>
+                <p class="text-[11px] text-slate-600">${escapeHtml(c.description)}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <form id="sv-add-notice-form" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2 mt-3">
             <p class="font-bold text-amber-900">Post Society Notice</p>
             <input name="title" required placeholder="Notice Title" class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white" />
             <textarea name="body" required rows="2" placeholder="Notice message..." class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white"></textarea>
             <button type="submit" class="w-full py-2 rounded-xl bg-amber-600 text-white font-bold">+ Post Notice</button>
           </form>
           <div class="space-y-2">
-            ${!svData.notices.length ? `<p class="text-slate-400 italic">No notices yet.</p>` : svData.notices.map((n) => `
+            <h3 class="font-bold text-slate-900">📢 Digital Notice Board (${notices.length})</h3>
+            ${!notices.length ? `<p class="text-slate-400 italic">No notices yet.</p>` : notices.map((n) => `
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
                 <div>
-                  <p class="font-bold text-slate-900">${escapeHtml(n.title)}</p>
-                  <p class="text-[11px] text-slate-600">${escapeHtml(n.body)}</p>
+                  <p class="font-bold text-slate-900">${escapeHtml(n.title)} <span class="text-[10px] text-slate-400">${escapeHtml(n.date || "")}</span></p>
+                  <p class="text-[11px] text-slate-600">${escapeHtml(n.message || n.body || "")}</p>
                 </div>
                 <button type="button" data-sv-del="notices" data-sv-id="${escapeHtml(n.id)}" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-semibold shrink-0">Remove</button>
               </div>
             `).join("")}
           </div>
         `;
+      } else if (svTab === "alldata") {
+        const extraCols = [
+          { key: "shopOrders", label: "🛒 Shop Orders & OTPs" },
+          { key: "meetings", label: "🎥 Meetings & MoM" },
+          { key: "polls", label: "📊 Society Polls" },
+          { key: "amenities", label: "🏢 Amenity Bookings" },
+          { key: "staff", label: "📞 Staff & Helpline Directory" },
+          { key: "parking", label: "🅿️ Parking Slots" },
+          { key: "vehicles", label: "🚗 Registered Vehicles" },
+          { key: "maidAttendance", label: "🧹 Maid Attendance & Salary" },
+          { key: "assetLogs", label: "💧 Water Tanker & AMC Logs" },
+          { key: "classifieds", label: "🏷️ Buy-Sell & Rent Board" },
+          { key: "documents", label: "📂 Bye-Laws & Documents" },
+          { key: "evMeters", label: "⚡ EV & Sub-Meters" },
+          { key: "elections", label: "🗳️ Committee E-Voting" },
+          { key: "permits", label: "🪪 Work Permits" },
+          { key: "qrPasses", label: "🎟️ Guest QR Passes" },
+          { key: "carpool", label: "🚘 Carpool Rides" },
+          { key: "lostFound", label: "🔍 Lost & Found" },
+          { key: "bloodCare", label: "🩸 Blood & Senior Care" },
+          { key: "sharing", label: "🧰 Tool & Book Sharing" },
+          { key: "dailyVendors", label: "🥛 Daily Milk / Paper Vendors" },
+          { key: "smartInfra", label: "☀️ Smart Tank & Solar" },
+          { key: "govCompliance", label: "🏛️ FD, TDS & Form I/J" },
+          { key: "communityExtras", label: "🚌 Bus, Thali & Clubs" },
+          { key: "events", label: "🏆 Vargani & Sports" },
+          { key: "credentials", label: "🔐 Credentials Vault" }
+        ];
+        body.innerHTML = extraCols.map((sec) => {
+          const rows = (svData[sec.key] || []).filter(svMatch);
+          return `
+            <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-slate-900">${sec.label}</h4>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${rows.length ? "bg-indigo-100 text-indigo-800" : "bg-slate-100 text-slate-500"}">${rows.length}</span>
+              </div>
+              ${!rows.length ? `<p class="text-[11px] text-slate-400 italic">No records</p>` : rows.map((r) => {
+                const { id, createdAt, imageData, proofImage, ...rest } = r;
+                const summary = Object.entries(rest)
+                  .filter(([, v]) => v !== "" && v !== null && v !== undefined)
+                  .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : String(v)}`)
+                  .join(" • ");
+                return `
+                  <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-[11px]">
+                    <span class="text-slate-700 break-all">${escapeHtml(summary || id)}</span>
+                    <button type="button" data-sv-del="${escapeHtml(sec.key)}" data-sv-id="${escapeHtml(id)}" class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-semibold shrink-0">Del</button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }).join("");
       }
     }
 
@@ -2671,12 +3040,26 @@
       const soc = societies.find((x) => x.id === id);
       if (!soc) return;
       svSocId = id;
-      svTab = "residents";
+      svTab = "overview";
+      svSearch = "";
+      const sInp = document.getElementById("sv-global-search");
+      if (sInp) sInp.value = "";
       document.getElementById("sv-title").textContent = soc.name;
       document.getElementById("sv-sub").textContent = `${soc.society_id || soc.id} • Secretary: ${soc.secretaryId || "SECRETARY-1"}`;
       document.getElementById("society-view-modal").classList.remove("hidden");
       await loadSvSubData(id);
       renderSvBody();
+    });
+
+    document.getElementById("sv-global-search")?.addEventListener("input", (e) => {
+      svSearch = e.target.value;
+      renderSvBody();
+    });
+    document.getElementById("sv-refresh-btn")?.addEventListener("click", async () => {
+      if (!svSocId) return;
+      await loadSvSubData(svSocId);
+      renderSvBody();
+      showToast("All society data refreshed ✓");
     });
 
     document.getElementById("close-sv-btn").addEventListener("click", () => {
@@ -2760,6 +3143,75 @@
       document.getElementById("sa-edit-prod-modal").classList.add("hidden");
     });
 
+    document.getElementById("close-sa-edit-flat-btn")?.addEventListener("click", () => {
+      document.getElementById("sa-edit-flat-modal").classList.add("hidden");
+    });
+    document.getElementById("sa-edit-flat-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const socId = document.getElementById("sa-eflat-soc-id").value;
+      const fid = document.getElementById("sa-eflat-id").value;
+      const flatNo = document.getElementById("sa-eflat-no").value.trim().toUpperCase();
+      const residentName = document.getElementById("sa-eflat-name").value.trim();
+      const phone = document.getElementById("sa-eflat-phone").value.trim();
+      const monthlyRate = Number(document.getElementById("sa-eflat-rate").value) || 0;
+      const pass = document.getElementById("sa-eflat-pass").value.trim();
+      const updates = { residentId: flatNo, flatNo, residentName, phone, monthlyRate };
+      if (pass.length >= 6) updates.memberPassword = pass;
+      if (demoMode) {
+        svData.flats = (svData.flats || []).map((f) => f.id === fid ? { ...f, ...updates } : f);
+        saveSvDemoStore();
+        renderSvBody();
+        document.getElementById("sa-edit-flat-modal").classList.add("hidden");
+        showToast(`Updated Member ${flatNo}!`);
+        return;
+      }
+      try {
+        if (pass.length >= 6) {
+          await provisionAuthUser(buildVirtualEmail(flatNo, socId), pass).catch(() => {});
+        }
+        await updateDoc(doc(db, "societies", socId, "flats", fid), updates);
+        svData.flats = (svData.flats || []).map((f) => f.id === fid ? { ...f, ...updates } : f);
+        renderSvBody();
+        document.getElementById("sa-edit-flat-modal").classList.add("hidden");
+        showToast(`Updated Member ${flatNo}!`);
+      } catch (err) {
+        showToast("Member edit failed: " + err.message, "error");
+      }
+    });
+
+    document.getElementById("close-sa-edit-guard-btn")?.addEventListener("click", () => {
+      document.getElementById("sa-edit-guard-modal").classList.add("hidden");
+    });
+    document.getElementById("sa-edit-guard-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const socId = document.getElementById("sa-eguard-soc-id").value;
+      const gidDoc = document.getElementById("sa-eguard-id").value;
+      const guardId = document.getElementById("sa-eguard-gid").value.trim().toUpperCase();
+      const phone = document.getElementById("sa-eguard-phone").value.trim();
+      const password = document.getElementById("sa-eguard-pass").value.trim();
+      const updates = { guardId, phone, password };
+      if (demoMode) {
+        svData.guards = (svData.guards || []).map((g) => g.id === gidDoc ? { ...g, ...updates } : g);
+        saveSvDemoStore();
+        renderSvBody();
+        document.getElementById("sa-edit-guard-modal").classList.add("hidden");
+        showToast(`Updated Watchman ${guardId}!`);
+        return;
+      }
+      try {
+        if (password.length >= 6) {
+          await provisionAuthUser(buildVirtualEmail(guardId, socId), password).catch(() => {});
+        }
+        await updateDoc(doc(db, "societies", socId, "guards", gidDoc), updates);
+        svData.guards = (svData.guards || []).map((g) => g.id === gidDoc ? { ...g, ...updates } : g);
+        renderSvBody();
+        document.getElementById("sa-edit-guard-modal").classList.add("hidden");
+        showToast(`Updated Watchman ${guardId}!`);
+      } catch (err) {
+        showToast("Watchman edit failed: " + err.message, "error");
+      }
+    });
+
     document.getElementById("sa-edit-prod-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const socId = document.getElementById("sa-eprod-soc-id").value;
@@ -2813,6 +3265,32 @@
 
     document.getElementById("sv-body").addEventListener("click", async (e) => {
       if (!svSocId) return;
+      const svEditFlat = e.target.closest("[data-sv-edit-flat]");
+      if (svEditFlat) {
+        const f = (svData.flats || []).find((x) => x.id === svEditFlat.dataset.svEditFlat);
+        if (!f) return;
+        document.getElementById("sa-eflat-soc-id").value = svSocId;
+        document.getElementById("sa-eflat-id").value = f.id;
+        document.getElementById("sa-eflat-no").value = f.flatNo || "";
+        document.getElementById("sa-eflat-name").value = f.residentName || "";
+        document.getElementById("sa-eflat-phone").value = f.phone || "";
+        document.getElementById("sa-eflat-rate").value = f.monthlyRate ?? 0;
+        document.getElementById("sa-eflat-pass").value = f.memberPassword || "";
+        document.getElementById("sa-edit-flat-modal").classList.remove("hidden");
+        return;
+      }
+      const svEditGuard = e.target.closest("[data-sv-edit-guard]");
+      if (svEditGuard) {
+        const g = (svData.guards || []).find((x) => x.id === svEditGuard.dataset.svEditGuard);
+        if (!g) return;
+        document.getElementById("sa-eguard-soc-id").value = svSocId;
+        document.getElementById("sa-eguard-id").value = g.id;
+        document.getElementById("sa-eguard-gid").value = g.guardId || "";
+        document.getElementById("sa-eguard-phone").value = g.phone || "";
+        document.getElementById("sa-eguard-pass").value = g.password || "";
+        document.getElementById("sa-edit-guard-modal").classList.remove("hidden");
+        return;
+      }
       const svEditShop = e.target.closest("[data-sv-edit-shop]");
       if (svEditShop) {
         const soc = societies.find((x) => x.id === svSocId);
@@ -2907,8 +3385,9 @@
         showToast(`${residentId} added!`);
       } else if (form.id === "sv-add-guard-form") {
         const guardId = String(fd.get("guardId") || "").trim().toUpperCase();
+        const phone = String(fd.get("phone") || "").trim();
         const pass = String(fd.get("password") || "").trim();
-        const payload = { guardId, password: pass };
+        const payload = { guardId, phone, password: pass };
         if (demoMode) {
           svData.guards.unshift({ id: "G-" + Date.now().toString().slice(-5), ...payload });
           saveSvDemoStore();
