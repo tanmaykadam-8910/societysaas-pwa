@@ -42,6 +42,84 @@
     }
   </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style id="ux-touch-loading-styles">
+    /* Crisp touch/click color & press feedback on ALL buttons */
+    button, [role="button"], a.px-3, a.px-2\.5 {
+      -webkit-tap-highlight-color: rgba(79, 70, 229, 0.25);
+      transition: transform 0.1s ease, background-color 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+    button:active, button.btn-touched {
+      transform: scale(0.95) !important;
+      filter: brightness(0.84) saturate(1.25) !important;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35) !important;
+    }
+    button.btn-is-loading {
+      position: relative;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .ux-btn-spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      margin-right: 6px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 9999px;
+      vertical-align: -2px;
+      animation: ux-spin 0.65s linear infinite;
+    }
+    @keyframes ux-spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+  <script id="ux-touch-loading-script">
+    (function () {
+      function addTouchFlash(btn) {
+        if (!btn) return;
+        btn.classList.add("btn-touched");
+        setTimeout(() => btn.classList.remove("btn-touched"), 220);
+      }
+      function startBtnLoading(btn, durationMs) {
+        if (!btn || btn.classList.contains("btn-is-loading")) return;
+        // Skip tiny icon/close/eye/tab buttons that are instant UI switches
+        if (btn.classList.contains("nav-tab-btn") || btn.id === "toggle-sa-login-pw" || btn.hasAttribute("data-pw-eye") || btn.textContent.trim() === "×" || btn.textContent.trim() === "✕") {
+          return;
+        }
+        btn.classList.add("btn-is-loading");
+        const sp = document.createElement("span");
+        sp.className = "ux-btn-spinner";
+        sp.setAttribute("aria-hidden", "true");
+        btn.prepend(sp);
+        setTimeout(() => {
+          sp.remove();
+          btn.classList.remove("btn-is-loading");
+        }, durationMs || 900);
+      }
+
+      document.addEventListener("pointerdown", (e) => {
+        const btn = e.target.closest("button");
+        if (btn) addTouchFlash(btn);
+      }, true);
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn || btn.disabled) return;
+        // If it's a submit button inside a form, let submit event handle loading
+        if (btn.type === "submit" && btn.closest("form")) return;
+        startBtnLoading(btn, 650);
+      }, true);
+
+      document.addEventListener("submit", (e) => {
+        const form = e.target;
+        const submitBtn = form.querySelector('button[type="submit"], button:not([type])');
+        if (submitBtn) startBtnLoading(submitBtn, 1600);
+      }, true);
+    })();
+  </script>
+
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
@@ -89,7 +167,7 @@
           <div class="flex items-center justify-between mb-1">
             <label for="login-password" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Password</label>
             <button type="button" id="open-forgot-otp-btn" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 hover:underline">
-              Forgot Password? Reset via Mobile OTP
+              Forgot Password? Contact Dealer / Support
             </button>
           </div>
           <input id="login-password" type="password" placeholder="••••••••"
@@ -654,8 +732,8 @@
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
         <div>
-          <h2 class="text-sm font-bold">🔑 Reset Password via Mobile OTP</h2>
-          <p class="text-[11px] text-slate-300">Residents, Tenants, Guards &amp; Shops</p>
+          <h2 class="text-sm font-bold">📞 Contact Dealer / Support (Password Reset)</h2>
+          <p class="text-[11px] text-slate-300">WhatsApp message pathva — Dealer tumhala verify karun Password / OTP sangel</p>
         </div>
         <button type="button" id="close-forgot-otp-btn" class="text-slate-300 hover:text-white text-xl font-bold">&times;</button>
       </div>
@@ -677,29 +755,18 @@
           </div>
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Registered 10-Digit Mobile *</label>
-          <div class="flex gap-2">
-            <input id="fp-phone" type="tel" maxlength="10" placeholder="9820011111" class="flex-1 px-3 py-2 rounded-xl border border-slate-300" />
-            <button type="button" id="fp-send-otp-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold shrink-0">Send OTP</button>
-          </div>
+          <label class="block font-semibold text-slate-700 mb-1">Tumcha 10-Anki Mobile Number *</label>
+          <input id="fp-phone" type="tel" maxlength="10" placeholder="9820011111" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
         </div>
-        <div id="fp-recaptcha-container"></div>
-        <div id="fp-verify-section" class="hidden space-y-2.5 pt-2 border-t border-slate-100">
-          <p id="fp-found-user" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 p-2 rounded-lg border border-emerald-200"></p>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">6-Digit OTP *</label>
-            <input id="fp-otp-code" type="text" maxlength="6" placeholder="123456" class="w-full px-3 py-2 rounded-xl border border-slate-300 tracking-widest font-bold" />
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">New Password (min 6 chars) *</label>
-            <input id="fp-new-pass" type="password" minlength="6" placeholder="Enter new password" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Confirm New Password *</label>
-            <input id="fp-confirm-pass" type="password" minlength="6" placeholder="Re-enter new password" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
-          </div>
-          <button type="button" id="fp-confirm-reset-btn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Verify OTP &amp; Set New Password ✓</button>
+        <div id="fp-dealer-box" class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 space-y-1">
+          <p class="text-[11px] font-bold">Society Support / Dealer Contact:</p>
+          <p id="fp-dealer-num-display" class="text-sm font-mono font-extrabold text-indigo-700">Society ID taka...</p>
         </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="fp-send-otp-btn" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-xs">📲 WhatsApp Dealer</button>
+          <button type="button" id="fp-call-dealer-btn" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-xs">📞 Call Dealer</button>
+        </div>
+        <div id="fp-verify-section" class="hidden"></div>
         <p id="fp-status-msg" class="hidden text-[11px] font-semibold p-2 rounded-lg"></p>
       </div>
     </div>
@@ -7054,59 +7121,64 @@
       document.getElementById("forgot-otp-modal").classList.add("hidden");
     });
 
+    async function resolveDealerPhone(socId) {
+      let phone = "";
+      if (socId && isConfigured && db) {
+        try {
+          const snap = await getDoc(doc(db, "societies", socId));
+          if (snap.exists()) {
+            const d = snap.data() || {};
+            phone = String(d.contactNumber || d.secretaryPhone || "").replace(/\D/g, "").slice(-10);
+          }
+        } catch (_) {}
+      }
+      if (!phone && isConfigured && db) {
+        try {
+          const saSnap = await getDoc(doc(db, "config", "superAdmin"));
+          if (saSnap.exists()) {
+            phone = String(saSnap.data()?.phone || "").replace(/\D/g, "").slice(-10);
+          }
+        } catch (_) {}
+      }
+      if (!phone) {
+        try { phone = String(localStorage.getItem("societysaas_sa_phone") || "").replace(/\D/g, "").slice(-10); } catch (_) {}
+      }
+      return phone;
+    }
+
+    document.getElementById("fp-soc-id")?.addEventListener("change", async () => {
+      const socId = document.getElementById("fp-soc-id").value.trim().toUpperCase();
+      const disp = document.getElementById("fp-dealer-num-display");
+      if (!disp) return;
+      disp.textContent = "Checking...";
+      const ph = await resolveDealerPhone(socId);
+      disp.textContent = ph ? `+91 ${ph}` : "Dealer number set nahi (Super Admin madhye set kara)";
+    });
+
     document.getElementById("fp-send-otp-btn")?.addEventListener("click", async () => {
       const socId = document.getElementById("fp-soc-id").value.trim().toUpperCase();
       const role = document.getElementById("fp-role").value;
-      const phone = document.getElementById("fp-phone").value.replace(/\D/g, "").slice(-10);
-      if (!socId || phone.length !== 10) {
-        return setFpStatus("Please enter a valid Society ID and 10-digit registered mobile number.", true);
-      }
-      if (!isConfigured || !auth || !db) {
-        return setFpStatus("Firebase connection required for Mobile OTP reset.", true);
-      }
-      setFpStatus("Verifying registered mobile number...");
-      try {
-        const socSnap = await getDoc(doc(db, "societies", socId));
-        if (!socSnap.exists()) return setFpStatus("Society ID not found.", true);
-        const socData = socSnap.data();
-        fpMatchedRecord = null;
+      const userPhone = document.getElementById("fp-phone").value.trim().replace(/\D/g, "").slice(-10);
+      if (!socId) return setFpStatus("Krupaya Society ID taka.", true);
+      if (userPhone.length < 10) return setFpStatus("Krupaya barobar 10-anki mobile number taka.", true);
 
-        if (role === "member") {
-          const flSnap = await getDocs(collection(db, "societies", socId, "flats"));
-          const hit = flSnap.docs.find((d) => String(d.data().phone || "").replace(/\D/g, "").slice(-10) === phone);
-          if (hit) fpMatchedRecord = { col: "flats", docId: hit.id, userId: hit.data().residentId || hit.data().flatNo, label: `${hit.data().residentId || hit.data().flatNo} (${hit.data().residentName || ""})` };
-        } else if (role === "rented") {
-          const tnSnap = await getDocs(collection(db, "societies", socId, "tenants"));
-          const hit = tnSnap.docs.find((d) => String(d.data().phone || "").replace(/\D/g, "").slice(-10) === phone);
-          if (hit) fpMatchedRecord = { col: "tenants", docId: hit.id, userId: hit.data().rentedId || hit.data().flatNo, label: `${hit.data().rentedId || "RENTED"} (${hit.data().tenantName || ""})` };
-        } else if (role === "guard") {
-          const grSnap = await getDocs(collection(db, "societies", socId, "guards"));
-          const hit = grSnap.docs.find((d) => String(d.data().phone || "").replace(/\D/g, "").slice(-10) === phone);
-          if (hit) fpMatchedRecord = { col: "guards", docId: hit.id, userId: hit.data().guardId, label: `${hit.data().guardId} (Guard)` };
-        } else if (role === "shop") {
-          const sh = (socData.shops || []).find((s) => String(s.phone || "").replace(/\D/g, "").slice(-10) === phone);
-          if (sh) fpMatchedRecord = { col: "shop_array", shopId: sh.shopId, userId: sh.shopId, label: `${sh.shopId} (${sh.shopName})` };
-        } else if (role === "admin") {
-          if (String(socData.phone || "").replace(/\D/g, "").slice(-10) === phone) {
-            const secId = socData.secretaryId || ("SECRETARY-" + socId.replace(/^SOC-/i, ""));
-            fpMatchedRecord = { col: "society_sec", userId: secId, label: `${secId} (Secretary)` };
-          }
-        }
-
-        if (!fpMatchedRecord) {
-          return setFpStatus("This mobile number is not registered under the selected role in " + socId + ".", true);
-        }
-
-        if (!fpRecaptcha) {
-          fpRecaptcha = new RecaptchaVerifier(auth, "fp-recaptcha-container", { size: "invisible" });
-        }
-        fpOtpConfirmation = await signInWithPhoneNumber(auth, "+91" + phone, fpRecaptcha);
-        document.getElementById("fp-found-user").textContent = "Account Found: " + fpMatchedRecord.label;
-        document.getElementById("fp-verify-section").classList.remove("hidden");
-        setFpStatus("OTP sent to +91" + phone + ". Enter the 6-digit code below.");
-      } catch (err) {
-        setFpStatus("OTP Error: " + (err.message || err), true);
+      const dealerPhone = await resolveDealerPhone(socId);
+      const disp = document.getElementById("fp-dealer-num-display");
+      if (disp) disp.textContent = dealerPhone ? `+91 ${dealerPhone}` : "Contact number sapadla nahi";
+      if (!dealerPhone) {
+        return setFpStatus("Ya Society sathi Dealer/Support number set nahi. Super Admin madhye contact number add kara.", true);
       }
+      const msg = `Namaskar, mala SocietySaaS Password / OTP reset hava aahe.\nSociety ID: ${socId}\nRole: ${role}\nMobile: ${userPhone}\nKrupaya verify karun navin password / OTP sanga.`;
+      const waUrl = `https://wa.me/91${dealerPhone}?text=${encodeURIComponent(msg)}`;
+      setFpStatus(`WhatsApp ughadat aahe (+91 ${dealerPhone})...`, false);
+      window.open(waUrl, "_blank");
+    });
+
+    document.getElementById("fp-call-dealer-btn")?.addEventListener("click", async () => {
+      const socId = document.getElementById("fp-soc-id").value.trim().toUpperCase();
+      const dealerPhone = await resolveDealerPhone(socId);
+      if (!dealerPhone) return setFpStatus("Dealer contact number set nahi.", true);
+      window.location.href = `tel:+91${dealerPhone}`;
     });
 
     document.getElementById("fp-confirm-reset-btn")?.addEventListener("click", async () => {
@@ -7173,7 +7245,7 @@
       if (due > 0) lines.push(`💳 Pending Maintenance: *₹${due}*`);
       if (state.society?.phone) lines.push(`📞 Secretary Contact: ${state.society.phone}`);
       lines.push(
-        `🔐 First Login / Reset Password: Open app & tap *"Forgot Password? Reset via Mobile OTP"* using your registered mobile.`,
+        `🔐 First Login / Reset Password: Open app & tap *"Forgot Password? Contact Dealer / Support"* using your registered mobile.`,
         `📲 App Link: ${appLink}`
       );
       return lines.join("\n");
