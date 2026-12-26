@@ -254,3 +254,8 @@
 - Added login-gated line-by-line Menu (`#gx-clean-menu`) and per-user Pinned Shortcuts (`#gx-user-pin-bar`, default empty `[]`) in `index.html`.
 - Added collapsible Emergency Numbers manager (`#gx-sa-v60-emergency-settings`) inside `super-admin.html` visible only after Super Admin login.
 - Bumped service worker cache to `gharaxis-pwa-v66`.
+
+## v61: Hidden Vendor Edit / Delete Inside Society Box
+- Moved **Edit Vendor** and **Delete Vendor** buttons inside a collapsed `<details>` toggle (**Manage Vendor (Edit / Delete)**) inside `super-admin.html` so they are hidden by default.
+- Kept Vendor Delete hidden in `index.html`.
+- Bumped service worker cache to `gharaxis-pwa-v67`.

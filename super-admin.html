@@ -5966,6 +5966,41 @@ ${saMediaPickerHtml("photoData", "Photo (Camera / File — Optional)", { maxW: 4
 })();
 </script>
 
+
+<script id="gx-sa-v61-hide-vendor-controls">
+(function initSaV61HideVendor() {
+  const KEY_VENDORS = "gharaxis_daily_vendors_v1";
+  const KEY_SUBS = "gharaxis_vendor_subscriptions_v1";
+  const load = (k, d = []) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch (_) { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+
+  function wrapVendorControls() {
+    const box = document.getElementById("gx-sa-vendor-sub-list");
+    if (!box) return;
+    box.querySelectorAll('[data-sub-act="BLOCKED"]').forEach((blockBtn) => {
+      const id = blockBtn.dataset.subId;
+      const bar = blockBtn.parentElement;
+      if (!bar || bar.dataset.v61Wrapped === "1") return;
+      const editBtn = bar.querySelector(`[data-sa-edit-vendor="${id}"]`);
+      const delBtn = bar.querySelector(`[data-sa-del-vendor="${id}"]`);
+      if (!editBtn && !delBtn) return;
+
+      bar.dataset.v61Wrapped = "1";
+      const det = document.createElement("details");
+      det.className = "mt-2 rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-1.5 text-[11px]";
+      det.innerHTML = `<summary class="cursor-pointer font-bold text-amber-300 select-none">Manage Vendor (Edit / Delete)</summary><div class="v61-inner mt-2 flex flex-wrap gap-2"></div>`;
+      const inner = det.querySelector(".v61-inner");
+      if (editBtn) inner.appendChild(editBtn);
+      if (delBtn) inner.appendChild(delBtn);
+      bar.parentElement.appendChild(det);
+    });
+  }
+
+  setInterval(wrapVendorControls, 800);
+  wrapVendorControls();
+})();
+</script>
+
 </body>
 </html>`;
       const win = window.open("", "_blank");

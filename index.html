@@ -11310,6 +11310,21 @@
 })();
 </script>
 
+
+<script id="gx-v61-hide-vendor-default">
+(function initV61HideVendor() {
+  function hideInIndex() {
+    const grid = document.getElementById("gx-daily-cards-grid");
+    if (!grid) return;
+    grid.querySelectorAll("[data-v58-del-daily]").forEach((btn) => {
+      btn.style.display = "none";
+    });
+  }
+  setInterval(hideInIndex, 800);
+  hideInIndex();
+})();
+</script>
+
 </body></html>`);
             w.document.close();
           });
