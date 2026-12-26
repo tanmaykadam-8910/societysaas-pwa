@@ -275,3 +275,8 @@
 - Added offline-safe deterministic + QRCode canvas fallback (`window.gxRenderFlatQrCanvas`) in `index.html` so QR always renders in 5x5 cm Black & Gold style.
 - Added safe `window.openAttractiveBillPrintWindow` fallback in `super-admin.html` with popup blocker alert.
 - Bumped service worker cache to `gharaxis-pwa-v70`.
+
+## v65: Complete Vendor & Vendor QR Removal + Clean NoBrokerHood-Style UI
+- Removed vendor panels, vendor QR, vendor billing, and edit/delete vendor controls from `index.html` and `super-admin.html`.
+- Simplified menu to clean NoBrokerHood-like sections: Visitors & Gate Pass, Flat QR Plate (5x5 cm), Notices & Alerts, Emergency Numbers, Society Directory, and Settings.
+- Bumped service worker cache to `gharaxis-pwa-v71`.

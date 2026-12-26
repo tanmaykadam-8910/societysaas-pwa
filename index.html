@@ -192,6 +192,39 @@
   }
 </style>
 
+
+<style id="gx-v65-clean-nobrokerhood-css">
+  /* Completely remove Vendor UI, Vendor QR, Add/Edit/Delete vendor controls */
+  #gx-daily-vendor-modal,
+  #gx-daily-cards-grid,
+  #gx-dt-panel-vendors,
+  #gx-add-daily-vendor-form,
+  #gx-daily-vendor-form,
+  #gx-daily-add-vendor-btn,
+  #gx-tab-open-daily-btn,
+  #gx-mobile-open-daily-btn,
+  #gx-v58-bill-box,
+  [data-daily-tab="vendors"],
+  [data-dl-daily],
+  [data-v58-del-daily],
+  [data-v59-edit-daily],
+  [data-sa-edit-vendor],
+  [data-sa-del-vendor],
+  .gx-vendor-qr-box,
+  .gx-vendor-section {
+    display: none !important;
+  }
+
+  /* Clean NoBrokerHood-inspired cards & spacing */
+  #gx-clean-menu {
+    border-radius: 18px !important;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06) !important;
+  }
+  #gx-user-pin-bar {
+    border-radius: 18px !important;
+  }
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
@@ -11534,6 +11567,77 @@
     }
   });
   setInterval(hydrateVisibleQrCanvases, 1500);
+})();
+</script>
+
+
+<script id="gx-v65-clean-nobrokerhood-js">
+(function initV65CleanApp() {
+  // Clean NoBrokerHood-style menu items (NO Daily Vendor, NO Vendor QR)
+  const CLEAN_MENU = [
+    { id: "visitors", label: "Visitors & Gate Pass", icon: "🚪", action: () => document.getElementById("gx-worker-id-modal")?.classList.remove("hidden") },
+    { id: "flat_qr", label: "Flat QR Plate (5×5 cm)", icon: "⬛", action: () => document.querySelector('[data-daily-tab="flatqr"]')?.click() },
+    { id: "notices", label: "Notices & Alerts", icon: "🔔", action: () => document.getElementById("alert-center-modal")?.classList.remove("hidden") },
+    { id: "emergency", label: "Emergency Numbers", icon: "🚨", action: () => document.getElementById("gx-em-section")?.scrollIntoView({ behavior: "smooth" }) },
+    { id: "directory", label: "Society Directory", icon: "🏢", action: () => document.getElementById("gx-dir-section")?.scrollIntoView({ behavior: "smooth" }) },
+    { id: "settings", label: "Settings", icon: "⚙️", action: () => document.getElementById("gx-settings-modal")?.classList.remove("hidden") }
+  ];
+
+  function purgeVendorDom() {
+    const killers = [
+      "#gx-daily-vendor-modal",
+      "#gx-daily-cards-grid",
+      "#gx-dt-panel-vendors",
+      "#gx-add-daily-vendor-form",
+      "#gx-daily-vendor-form",
+      "#gx-daily-add-vendor-btn",
+      "#gx-tab-open-daily-btn",
+      "#gx-mobile-open-daily-btn",
+      "#gx-v58-bill-box",
+      "[data-daily-tab='vendors']",
+      "[data-dl-daily]",
+      "[data-v58-del-daily]",
+      "[data-v59-edit-daily]"
+    ];
+    killers.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        el.style.setProperty("display", "none", "important");
+      });
+    });
+
+    // Replace vendor entry inside #gx-menu-list if present
+    const menuList = document.getElementById("gx-menu-list");
+    if (menuList && menuList.dataset.v65Cleaned !== "1") {
+      const u = (window.state && window.state.user) || {};
+      const key = "gharaxis_user_pins_v1__" + (u.uid || u.email || "guest");
+      let pins = [];
+      try { pins = JSON.parse(localStorage.getItem(key) || "[]"); } catch (_) { pins = []; }
+      pins = pins.filter((p) => p !== "daily_vendor");
+      try { localStorage.setItem(key, JSON.stringify(pins)); } catch (_) {}
+
+      menuList.innerHTML = "";
+      CLEAN_MENU.forEach((item) => {
+        const isPinned = pins.includes(item.id);
+        const li = document.createElement("li");
+        li.className = "px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-50";
+        li.innerHTML = `<button type="button" data-open="${item.id}" class="flex-1 text-left text-sm font-semibold text-slate-900 flex items-center gap-2.5"><span>${item.icon}</span><span>${item.label}</span></button><button type="button" data-pin="${item.id}" class="px-3 py-1 rounded-lg text-[11px] font-bold ${isPinned ? "bg-amber-400 text-slate-950" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">${isPinned ? "Unpin" : "Pin"}</button>`;
+        li.querySelector("[data-open]").addEventListener("click", item.action);
+        li.querySelector("[data-pin]").addEventListener("click", () => {
+          const idx = pins.indexOf(item.id);
+          if (idx === -1) pins.push(item.id); else pins.splice(idx, 1);
+          try { localStorage.setItem(key, JSON.stringify(pins)); } catch (_) {}
+          menuList.dataset.v65Cleaned = "0";
+          purgeVendorDom();
+        });
+        menuList.appendChild(li);
+      });
+      menuList.dataset.v65Cleaned = "1";
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", purgeVendorDom);
+  setInterval(purgeVendorDom, 1000);
+  purgeVendorDom();
 })();
 </script>
 
