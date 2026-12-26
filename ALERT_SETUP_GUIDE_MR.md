@@ -259,3 +259,14 @@
 - Moved **Edit Vendor** and **Delete Vendor** buttons inside a collapsed `<details>` toggle (**Manage Vendor (Edit / Delete)**) inside `super-admin.html` so they are hidden by default.
 - Kept Vendor Delete hidden in `index.html`.
 - Bumped service worker cache to `gharaxis-pwa-v67`.
+
+## v62: Strict Super Admin Only Add / Edit / Remove / Delete Lock
+- Removed all Add, Edit, Remove, and Delete access for Flat Owners, Tenants, Watchmen, and regular Admins in `index.html` (`#gx-v62-strict-super-admin-only-lock`).
+- Hardened `firestore.rules` so only `superAdmin` / `superadmin` role can create, update, or delete `dailyVendors` and `emergencyNumbers`.
+- Verified `super-admin.html` script tag balance and collapsed Manage Vendor toggle.
+- Bumped service worker cache to `gharaxis-pwa-v68`.
+
+## v63: Hard CSS + JS Hide for Vendor Cards, Modals & Edit/Delete Buttons
+- Added `!important` CSS & JS hard-hide rules in `index.html` (`#gx-v63-hard-hide-vendor-css`, `#gx-v63-hard-hide-vendor-js`) so vendor lists and add/edit/delete/remove controls are hidden by default.
+- Added `!important` CSS & JS hard-hide rules in `super-admin.html` (`#gx-v63-sa-hard-hide-vendor-css`, `#gx-v63-sa-hard-hide-vendor-js`) so vendor panels remain hidden outside login and collapsed until explicitly opened.
+- Bumped service worker cache to `gharaxis-pwa-v69`.

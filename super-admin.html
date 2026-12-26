@@ -127,6 +127,26 @@
       .no-print { display: none !important; }
     }
   </style>
+
+<style id="gx-v63-sa-hard-hide-vendor-css">
+  #gx-sa-v46-panel,
+  #gx-sa-v47-block,
+  #gx-sa-v48-vendor-sub,
+  #gx-sa-v50-panel,
+  #gx-sa-v53-panel,
+  #gx-sa-vendor-sub-list,
+  [data-sa-edit-vendor],
+  [data-sa-del-vendor] {
+    display: none !important;
+  }
+  details[open] > #gx-sa-vendor-sub-list,
+  details[open] .v61-inner [data-sa-edit-vendor],
+  details[open] .v61-inner [data-sa-del-vendor],
+  .gx-v63-show-panel {
+    display: block !important;
+  }
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
@@ -5998,6 +6018,31 @@ ${saMediaPickerHtml("photoData", "Photo (Camera / File — Optional)", { maxW: 4
 
   setInterval(wrapVendorControls, 800);
   wrapVendorControls();
+})();
+</script>
+
+
+<script id="gx-v63-sa-hard-hide-vendor-js">
+(function initV63SaHardHide() {
+  function syncPanels() {
+    const wrap = document.getElementById("gx-sa-v57-vendor-settings-wrap");
+    const dash = document.getElementById("dashboard-screen") || document.getElementById("app") || document.getElementById("dashboard");
+    const authed = Boolean(dash && !dash.classList.contains("hidden") && dash.style.display !== "none");
+    if (wrap) {
+      wrap.classList.toggle("hidden", !authed);
+    }
+    // Keep vendor list collapsed inside details unless opened
+    const list = document.getElementById("gx-sa-vendor-sub-list");
+    if (list) {
+      const det = list.closest("details");
+      const open = Boolean(authed && det && det.open);
+      list.style.setProperty("display", open ? "block" : "none", "important");
+    }
+  }
+  document.addEventListener("DOMContentLoaded", syncPanels);
+  document.addEventListener("toggle", () => setTimeout(syncPanels, 50), true);
+  setInterval(syncPanels, 500);
+  syncPanels();
 })();
 </script>
 

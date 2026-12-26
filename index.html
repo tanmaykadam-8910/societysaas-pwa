@@ -172,6 +172,26 @@
     }
   </style>
 
+
+<style id="gx-v63-hard-hide-vendor-css">
+  /* Hide vendor add/edit/delete/manage controls by default unless Super Admin explicitly toggles */
+  [data-v58-del-daily],
+  [data-v59-edit-daily],
+  [data-sa-edit-vendor],
+  [data-sa-del-vendor],
+  #gx-daily-add-vendor-btn,
+  #gx-add-daily-vendor-form,
+  #gx-daily-vendor-form,
+  #gx-daily-cards-grid {
+    display: none !important;
+  }
+  body.gx-v63-sa-show-vendors #gx-daily-cards-grid,
+  body.gx-v63-sa-show-vendors [data-v58-del-daily],
+  body.gx-v63-sa-show-vendors [data-v59-edit-daily] {
+    display: flex !important;
+  }
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
@@ -11322,6 +11342,106 @@
   }
   setInterval(hideInIndex, 800);
   hideInIndex();
+})();
+</script>
+
+
+<script id="gx-v62-strict-super-admin-only-lock">
+(function initV62StrictLock() {
+  function isSuperAdmin() {
+    const r = String((window.state && window.state.role) || "").toLowerCase();
+    return r === "superadmin" || r === "super_admin";
+  }
+
+  function lockForNonSuperAdmin() {
+    const sa = isSuperAdmin();
+
+    // Hide all Add / Edit / Delete / Remove vendor controls for Flat Owners, Tenants, Watchmen, and even regular Society Admins
+    const hideSelectors = [
+      "[data-v58-del-daily]",
+      "[data-v59-edit-daily]",
+      "[data-sa-edit-vendor]",
+      "[data-sa-del-vendor]",
+      "[data-del-em]",
+      "#gx-sa-em-add",
+      "#gx-em-add-btn",
+      "#gx-daily-add-vendor-btn",
+      "#gx-add-daily-vendor-form",
+      "#gx-daily-vendor-form"
+    ];
+
+    hideSelectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        if (!sa) {
+          el.style.display = "none";
+          el.disabled = true;
+          el.setAttribute("aria-hidden", "true");
+        }
+      });
+    });
+
+    // Guard any buttons inside Daily Vendor modal that say Add Vendor / Delete / Remove / Edit
+    const modal = document.getElementById("gx-daily-vendor-modal");
+    if (modal && !sa) {
+      modal.querySelectorAll("button").forEach((btn) => {
+        const txt = String(btn.textContent || "").trim().toLowerCase();
+        if (
+          txt === "delete" ||
+          txt === "delete vendor" ||
+          txt === "remove" ||
+          txt === "edit" ||
+          txt === "edit vendor" ||
+          txt === "add vendor"
+        ) {
+          btn.style.display = "none";
+          btn.disabled = true;
+        }
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", lockForNonSuperAdmin);
+  document.addEventListener("click", () => setTimeout(lockForNonSuperAdmin, 120));
+  setInterval(lockForNonSuperAdmin, 600);
+  lockForNonSuperAdmin();
+})();
+</script>
+
+
+<script id="gx-v63-hard-hide-vendor-js">
+(function initV63HardHideVendor() {
+  function isSuperAdmin() {
+    const r = String((window.state && window.state.role) || "").toLowerCase();
+    return r === "superadmin" || r === "super_admin";
+  }
+
+  function applyHardHide() {
+    const sa = isSuperAdmin();
+    document.body.classList.toggle("gx-v63-sa-show-vendors", sa);
+
+    // Hide any vendor cards/buttons inside daily vendor modal unless Super Admin
+    const modal = document.getElementById("gx-daily-vendor-modal");
+    if (modal) {
+      modal.querySelectorAll("button, a, [data-dl-daily], [data-v58-del-daily], [data-v59-edit-daily]").forEach((el) => {
+        const t = String(el.textContent || "").trim().toLowerCase();
+        if (!sa && (t.includes("delete") || t.includes("edit") || t.includes("remove") || t.includes("add vendor"))) {
+          el.style.setProperty("display", "none", "important");
+          el.disabled = true;
+        }
+      });
+    }
+
+    // Also hide vendor list/grid on main dashboard unless user is logged in as Super Admin
+    const grid = document.getElementById("gx-daily-cards-grid");
+    if (grid && !sa) {
+      grid.style.setProperty("display", "none", "important");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", applyHardHide);
+  document.addEventListener("click", () => setTimeout(applyHardHide, 100));
+  setInterval(applyHardHide, 500);
+  applyHardHide();
 })();
 </script>
 
