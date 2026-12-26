@@ -5908,6 +5908,64 @@ ${saMediaPickerHtml("photoData", "Photo (Camera / File — Optional)", { maxW: 4
   })();
   </script>
 
+
+<section id="gx-sa-v60-emergency-settings" class="hidden max-w-6xl mx-auto px-3 sm:px-4 pb-8">
+  <details class="rounded-2xl border border-slate-700 bg-slate-900 text-white p-4">
+    <summary class="cursor-pointer text-xs font-black text-amber-300">Settings -> Society Emergency Numbers (Super Admin Only)</summary>
+    <div id="gx-sa-em-controls" class="mt-3 space-y-2">
+      <div class="flex flex-wrap gap-2">
+        <input id="gx-sa-em-label" class="px-3 py-2 rounded-xl bg-slate-800 text-xs text-white border border-slate-700" placeholder="Label (e.g. Fire / Lift / Gate)" />
+        <input id="gx-sa-em-phone" class="px-3 py-2 rounded-xl bg-slate-800 text-xs text-white border border-slate-700" placeholder="Phone number" />
+        <button id="gx-sa-em-add" type="button" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">Add</button>
+      </div>
+      <div id="gx-sa-em-list" class="space-y-1.5 text-xs"></div>
+    </div>
+  </details>
+</section>
+
+
+<script id="gx-sa-v60-emergency-script">
+(function initSaV60Emergency() {
+  const KEY = "gharaxis_society_emergency_v1";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (_) { return []; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (_) {} }
+  function isAuthed() {
+    const dash = document.getElementById("dashboard-screen") || document.getElementById("app") || document.getElementById("dashboard");
+    return Boolean(dash && !dash.classList.contains("hidden") && dash.style.display !== "none");
+  }
+  function render() {
+    const sec = document.getElementById("gx-sa-v60-emergency-settings");
+    const listEl = document.getElementById("gx-sa-em-list");
+    if (!sec || !listEl) return;
+    const ok = isAuthed();
+    sec.classList.toggle("hidden", !ok);
+    if (!ok) return;
+    const items = load();
+    listEl.innerHTML = items.length ? items.map((it, idx) => `<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-800"><span><strong>${it.label}</strong>: ${it.phone}</span><button type="button" data-del-em="${idx}" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold text-[11px]">Delete</button></div>`).join("") : '<p class="text-slate-400">No emergency numbers added yet.</p>';
+    listEl.querySelectorAll("[data-del-em]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = load().filter((_, i) => i !== Number(btn.dataset.delEm));
+        save(next);
+        render();
+      });
+    });
+  }
+  document.getElementById("gx-sa-em-add")?.addEventListener("click", () => {
+    const label = (document.getElementById("gx-sa-em-label")?.value || "").trim();
+    const phone = (document.getElementById("gx-sa-em-phone")?.value || "").trim();
+    if (!label || !phone) return;
+    const next = load();
+    next.push({ label, phone });
+    save(next);
+    document.getElementById("gx-sa-em-label").value = "";
+    document.getElementById("gx-sa-em-phone").value = "";
+    render();
+  });
+  setInterval(render, 1000);
+  render();
+})();
+</script>
+
 </body>
 </html>`;
       const win = window.open("", "_blank");

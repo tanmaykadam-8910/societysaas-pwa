@@ -11223,6 +11223,93 @@
   })();
   </script>
 
+
+<section id="gx-user-pin-bar" class="hidden max-w-4xl mx-auto px-3 pt-3">
+  <div class="p-3 rounded-2xl bg-slate-900 text-white border border-slate-700">
+    <p class="text-[11px] font-bold text-amber-300 mb-2">My Pinned Shortcuts</p>
+    <div id="gx-pinned-items" class="flex flex-wrap gap-2"></div>
+  </div>
+</section>
+<section id="gx-clean-menu" class="hidden max-w-4xl mx-auto px-3 py-3">
+  <div class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+    <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+      <h3 class="text-sm font-black">Menu</h3>
+      <span class="text-[10px] text-slate-300">Je have te Pin kara</span>
+    </div>
+    <ul id="gx-menu-list" class="divide-y divide-slate-200"></ul>
+  </div>
+</section>
+
+
+<script id="gx-v60-line-menu-user-pins">
+(function initV60MenuAndPins() {
+  const MENU_ITEMS = [
+    { id: "daily_vendor", label: "Daily Vendor & Online Bill", icon: "🥛", action: () => document.getElementById("gx-daily-vendor-modal")?.classList.remove("hidden") },
+    { id: "worker_id", label: "Worker ID & QR Scan", icon: "🪪", action: () => document.getElementById("gx-worker-id-modal")?.classList.remove("hidden") },
+    { id: "flat_qr", label: "Flat Universal QR & Plate (5×5 cm)", icon: "⬛", action: () => document.querySelector('[data-daily-tab="flatqr"]')?.click() },
+    { id: "notifications", label: "Society Notifications", icon: "🔔", action: () => document.getElementById("alert-center-modal")?.classList.remove("hidden") },
+    { id: "emergency", label: "Emergency Numbers", icon: "🚨", action: () => document.getElementById("gx-em-section")?.scrollIntoView({ behavior: "smooth" }) },
+    { id: "directory", label: "Society Directory (Building / Block / Floor)", icon: "🏢", action: () => document.getElementById("gx-dir-section")?.scrollIntoView({ behavior: "smooth" }) },
+    { id: "settings", label: "Settings", icon: "⚙️", action: () => document.getElementById("gx-settings-modal")?.classList.remove("hidden") }
+  ];
+  function getUserKey() {
+    const u = (window.state && window.state.user) || {};
+    return "gharaxis_user_pins_v1__" + (u.uid || u.email || "guest");
+  }
+  function isLoggedIn() {
+    return Boolean(window.state && window.state.user);
+  }
+  function loadPins() {
+    try { const r = localStorage.getItem(getUserKey()); return r ? JSON.parse(r) : []; } catch (_) { return []; }
+  }
+  function savePins(pins) {
+    try { localStorage.setItem(getUserKey(), JSON.stringify(pins)); } catch (_) {}
+  }
+  function togglePin(id) {
+    const pins = loadPins();
+    const i = pins.indexOf(id);
+    if (i === -1) pins.push(id); else pins.splice(i, 1);
+    savePins(pins);
+    render();
+  }
+  function render() {
+    const pinBar = document.getElementById("gx-user-pin-bar");
+    const menuSec = document.getElementById("gx-clean-menu");
+    const pinnedBox = document.getElementById("gx-pinned-items");
+    const menuList = document.getElementById("gx-menu-list");
+    if (!pinBar || !menuSec || !pinnedBox || !menuList) return;
+    const authed = isLoggedIn();
+    menuSec.classList.toggle("hidden", !authed);
+    if (!authed) { pinBar.classList.add("hidden"); return; }
+    const pins = loadPins();
+    pinBar.classList.toggle("hidden", pins.length === 0);
+    pinnedBox.innerHTML = "";
+    pins.forEach((pid) => {
+      const item = MENU_ITEMS.find((x) => x.id === pid);
+      if (!item) return;
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5";
+      chip.textContent = item.icon + " " + item.label;
+      chip.addEventListener("click", item.action);
+      pinnedBox.appendChild(chip);
+    });
+    menuList.innerHTML = "";
+    MENU_ITEMS.forEach((item) => {
+      const isPinned = pins.includes(item.id);
+      const li = document.createElement("li");
+      li.className = "px-4 py-3 flex items-center justify-between gap-2 hover:bg-slate-50";
+      li.innerHTML = `<button type="button" data-open="${item.id}" class="flex-1 text-left text-sm font-semibold text-slate-900 flex items-center gap-2.5"><span>${item.icon}</span><span>${item.label}</span></button><button type="button" data-pin="${item.id}" class="px-3 py-1 rounded-lg text-[11px] font-bold ${isPinned ? "bg-amber-400 text-slate-950" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">${isPinned ? "Unpin" : "Pin"}</button>`;
+      li.querySelector("[data-open]").addEventListener("click", item.action);
+      li.querySelector("[data-pin]").addEventListener("click", () => togglePin(item.id));
+      menuList.appendChild(li);
+    });
+  }
+  document.addEventListener("DOMContentLoaded", render);
+  setInterval(render, 1200);
+})();
+</script>
+
 </body></html>`);
             w.document.close();
           });

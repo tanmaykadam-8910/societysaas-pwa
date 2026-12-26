@@ -249,3 +249,8 @@
 - Locked **Delete Vendor** and **Edit Vendor** in `index.html` strictly to **Super Admin** role only (`#gx-v59-super-admin-only-vendor-edit-delete`).
 - Added **Edit Vendor** button alongside **Delete** inside `super-admin.html` Connected Vendors & Subscription Control.
 - Bumped service worker cache to `gharaxis-pwa-v65`.
+
+## v60: Line-by-Line Menu, User-Owned Pins (Default Empty) & Login-Gated Emergency Settings
+- Added login-gated line-by-line Menu (`#gx-clean-menu`) and per-user Pinned Shortcuts (`#gx-user-pin-bar`, default empty `[]`) in `index.html`.
+- Added collapsible Emergency Numbers manager (`#gx-sa-v60-emergency-settings`) inside `super-admin.html` visible only after Super Admin login.
+- Bumped service worker cache to `gharaxis-pwa-v66`.
