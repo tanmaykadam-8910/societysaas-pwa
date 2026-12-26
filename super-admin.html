@@ -6046,6 +6046,23 @@ ${saMediaPickerHtml("photoData", "Photo (Camera / File — Optional)", { maxW: 4
 })();
 </script>
 
+
+<script id="gx-sa-v64-bos-and-qr-fix">
+(function initSaV64() {
+  if (typeof window.openAttractiveBillPrintWindow !== "function") {
+    window.openAttractiveBillPrintWindow = function(d) {
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const html = `<!DOCTYPE html><html><head><title>${esc(d.invNo || "BOS")}</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#0f172a}.box{max-width:680px;margin:0 auto;border:2px solid #0f172a;border-radius:14px;padding:24px}.row{display:flex;justify-content:space-between;margin:8px 0;font-size:14px}.tot{border-top:2px solid #0f172a;padding-top:12px;font-size:17px;font-weight:bold}@media print{button{display:none}}</style></head><body><div class="box"><h2>Bill of Supply — ${esc(d.biz || "GharAxis")}</h2><div class="row"><span>Invoice:</span><strong>${esc(d.invNo || "")}</strong></div><div class="row"><span>Date:</span><strong>${esc(d.date || "")}</strong></div><div class="row"><span>Society:</span><strong>${esc(d.socName || "")}</strong></div><div class="row"><span>Period:</span><strong>${esc(d.period || "")}</strong></div><div class="row"><span>Flats / Plan:</span><strong>${esc(d.flats || 0)} (${esc(d.planName || "")})</strong></div><div class="row"><span>Gross:</span><strong>₹${esc(d.periodGross || 0)}</strong></div><div class="row"><span>Discount (${esc(d.disc || 0)}%):</span><strong>-₹${esc(d.discAmt || 0)}</strong></div><div class="row tot"><span>Net Total:</span><strong>₹${esc(d.netTotal || 0)}</strong></div><p style="margin-top:14px;font-size:12px;color:#475569">${esc(d.bankUpi || "")}</p><button onclick="window.print()">Print / Save PDF</button></div></body></html>`;
+      const win = window.open("", "_blank");
+      if (!win) { alert("Popup block zala aahe — browser madhe popups allow karun punha click kara."); return; }
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+    };
+  }
+})();
+</script>
+
 </body>
 </html>`;
       const win = window.open("", "_blank");

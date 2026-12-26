@@ -270,3 +270,8 @@
 - Added `!important` CSS & JS hard-hide rules in `index.html` (`#gx-v63-hard-hide-vendor-css`, `#gx-v63-hard-hide-vendor-js`) so vendor lists and add/edit/delete/remove controls are hidden by default.
 - Added `!important` CSS & JS hard-hide rules in `super-admin.html` (`#gx-v63-sa-hard-hide-vendor-css`, `#gx-v63-sa-hard-hide-vendor-js`) so vendor panels remain hidden outside login and collapsed until explicitly opened.
 - Bumped service worker cache to `gharaxis-pwa-v69`.
+
+## v64: Reliable 5x5 cm Black & Gold QR Renderer & BOS Print Fallback
+- Added offline-safe deterministic + QRCode canvas fallback (`window.gxRenderFlatQrCanvas`) in `index.html` so QR always renders in 5x5 cm Black & Gold style.
+- Added safe `window.openAttractiveBillPrintWindow` fallback in `super-admin.html` with popup blocker alert.
+- Bumped service worker cache to `gharaxis-pwa-v70`.

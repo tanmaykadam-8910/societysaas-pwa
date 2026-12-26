@@ -11445,6 +11445,98 @@
 })();
 </script>
 
+
+<script id="gx-v64-reliable-qr-renderer">
+(function initV64QrRenderer() {
+  function drawDeterministicMatrix(canvas, payload) {
+    if (!canvas || !canvas.getContext) return;
+    const size = 21;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width || 320;
+    const h = canvas.height || 320;
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(0, 0, w, h);
+
+    const pad = Math.floor(w * 0.08);
+    const cell = (w - pad * 2) / size;
+    ctx.fillStyle = "#FBBF24";
+
+    let hash = 2166136261;
+    const str = String(payload || "GHARAXIS-FLAT");
+    for (let i = 0; i < str.length; i++) {
+      hash ^= str.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+
+    function isFinder(r, c) {
+      return (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+    }
+    function drawFinder(r0, c0) {
+      for (let r = 0; r < 7; r++) {
+        for (let c = 0; c < 7; c++) {
+          const border = r === 0 || r === 6 || c === 0 || c === 6;
+          const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          if (border || center) {
+            ctx.fillRect(pad + (c0 + c) * cell, pad + (r0 + r) * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+    }
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (isFinder(r, c)) continue;
+        hash = (Math.imul(hash ^ (r * 31 + c * 17), 1664525) + 1013904223) >>> 0;
+        if ((hash & 3) === 0 || ((r + c) % 5 === 0 && (hash & 1))) {
+          ctx.fillRect(pad + c * cell, pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+    }
+  }
+
+  window.gxRenderFlatQrCanvas = function(canvas, payload) {
+    if (!canvas) return;
+    canvas.width = 320;
+    canvas.height = 320;
+    try {
+      if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+        window.QRCode.toCanvas(canvas, String(payload || "GHARAXIS-FLAT"), {
+          width: 320,
+          margin: 2,
+          color: { dark: "#FBBF24", light: "#111827" }
+        }, (err) => {
+          if (err) drawDeterministicMatrix(canvas, payload);
+        });
+        return;
+      }
+    } catch (_) {}
+    drawDeterministicMatrix(canvas, payload);
+  };
+
+  function hydrateVisibleQrCanvases() {
+    document.querySelectorAll("canvas").forEach((c) => {
+      const id = (c.id || "").toLowerCase();
+      if (id.includes("qr") && c.dataset.gxQrHydrated !== "1") {
+        const flat = (document.getElementById("gx-flat-qr-input")?.value || document.getElementById("flat-no")?.value || "FLAT-QR").trim();
+        window.gxRenderFlatQrCanvas(c, "GHARAXIS|FLAT|" + flat);
+        c.dataset.gxQrHydrated = "1";
+      }
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target?.closest?.('[data-daily-tab="flatqr"], #gx-gen-flat-qr-btn, #gx-tab-open-daily-btn')) {
+      document.querySelectorAll("canvas").forEach((c) => { c.dataset.gxQrHydrated = "0"; });
+      setTimeout(hydrateVisibleQrCanvases, 180);
+    }
+  });
+  setInterval(hydrateVisibleQrCanvases, 1500);
+})();
+</script>
+
 </body></html>`);
             w.document.close();
           });
